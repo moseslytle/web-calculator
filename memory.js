@@ -1,0 +1,72 @@
+// Created 07/03/2025 by Paulina Salazar
+// Edited 07/05/2025 by Paulina Salazar - added parseFloat and String to get proper number.
+// Edited 07/06/2025 by Paulina Salazar - implemented event listeners.
+
+/**
+ * Memory is cleared, used for MC calculator function.
+ * Stored memory value is set to 0.
+ */
+Calculator.prototype.memoryClear = function() {
+    this.memoryValue = 0;
+}
+
+/**
+ * Recalls the value stored in memory, used for MR calculator function.
+ */
+Calculator.prototype.memoryRecall = function() {
+    this.displayValue = String(this.memoryValue);
+    this.waitingForOperand = true;
+    this.updateDisplay();
+}
+
+/**
+ * Stores the displayed value in memory, used for MS calculator function.
+ */
+Calculator.prototype.memoryStore = function() {
+    this.memoryValue = parseFloat(this.displayValue);
+    this.waitingForOperand = true;
+}
+
+/**
+ * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function.
+ */
+Calculator.prototype.memoryAdd = function() {
+    this.memoryValue += parseFloat(this.displayValue);
+    this.waitingForOperand = true;
+}
+
+/**
+ * Subtracts the displayed value from the memory value, updating the memory value, used for M- calculator function.
+ */
+Calculator.prototype.memorySubtract = function() {
+    this.memoryValue -= parseFloat(this.displayValue);
+    this.waitingForOperand = true;
+}
+
+/**
+ * When the button related to a function is pressed, the function is called.
+ */
+var memoryButtons = document.querySelectorAll('#memory-buttons button');
+
+memoryButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        var name = this.getAttribute('memory');
+        switch(memory) {
+        case "mc":
+            calculator.memoryClear();
+            break;
+        case "mr":
+            calculator.memoryRecall();
+            break;
+        case "ms":
+            calculator.memoryStore();
+            break;
+        case "mplus":
+            calculator.memoryAdd();
+            break;
+        case "mminus":
+            calculator.memorySubtract();
+            break;
+        }   
+    });
+});
