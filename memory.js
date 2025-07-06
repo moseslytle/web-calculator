@@ -66,8 +66,8 @@ var memoryButtons = document.querySelectorAll('#memory-buttons button');
 
 memoryButtons.forEach(button => {
     button.addEventListener("click", function() {
-        var name = this.getAttribute('memory');
-        switch(memory) {
+        var memoryFunction = this.getAttribute('memory');
+        switch(memoryFunction) {
         case "mc":
             calculator.memoryClear();
             break;
