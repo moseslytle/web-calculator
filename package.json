@@ -1,0 +1,18 @@
+{
+  "name": "project-5-ruby-no-fails",
+  "version": "1.0.0",
+  "description": "# Description  This website provides a functional, web-based calculator. It processes basic arithmetic operations (e.g. +, -, /, *), stores a number in memory, and clears display or memory. The design is based on a standard calculator and is implemented through the use of validated HTML, CSS stylesheets, and JavaScript.",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "jest": "^30.0.4"
+  }
+}
