@@ -1,4 +1,4 @@
-// Basic operator functionality
+// Created 7/6/2025 bu Joshua, initial implement the basic operator functionality
 Calculator.handleOperator = function(nextOperator) {
     var inputValue = parseFloat(this.currentValue);
     
@@ -6,7 +6,6 @@ Calculator.handleOperator = function(nextOperator) {
         this.accumulator = inputValue;
     } else if (this.operator) {
         var result = this.performCalculation();
-        
         this.currentValue = String(result);
         this.accumulator = result;
         this.updateDisplay();
@@ -19,24 +18,30 @@ Calculator.handleOperator = function(nextOperator) {
 Calculator.performCalculation = function() {
     var inputValue = parseFloat(this.currentValue);
     var result = this.accumulator;
-    
-    if (this.operator === 'add') {
+
+    switch (this.operator) {
+    case 'add':
         result = this.accumulator + inputValue;
-    } else if (this.operator === 'subtract') {
+        break;
+    case 'subtract':
         result = this.accumulator - inputValue;
-    } else if (this.operator === 'multiply') {
+        break;
+    case 'multiply':
         result = this.accumulator * inputValue;
-    } else if (this.operator === 'divide') {
+        break;
+    case 'divide':
         result = this.accumulator / inputValue;
+        break;
+    default:
+        result = inputValue;
     }
-    
+
     return result;
 };
 
 // Event listeners for operator buttons
 function initializeOperatorButtons() {
-    //multiple selection for operator
-    //  button
+    //multiple selection for operator button
     var operatorButtons = document.querySelectorAll('.operator-button');
     operatorButtons.forEach(function(button) {
         button.addEventListener('click', function() {
