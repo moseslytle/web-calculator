@@ -2,9 +2,15 @@
 
 // Created 07/06/2025 By Joshua
 // Edited 07/06/2025 By Linus Xiong, change to prototype
+// Edited 7/6/2025 by Joshua, add the case for number input after euqal
 // handle input number
 Calculator.prototype.inputNumber = function(number) {
-    if (this.waitingForOperand) {
+    if (this.operationComplete) {
+        this.currentValue = String(number);
+        this.accumulator = 0;
+        this.operationComplete = false;
+        this.waitingForOperand = false;
+    } else if (this.waitingForOperand) {
         this.currentValue = String(number);
         this.waitingForOperand = false;
     } else {
@@ -17,7 +23,12 @@ Calculator.prototype.inputNumber = function(number) {
 // Edited 07/06/2025 By Linus Xiong, change to prototype
 // handle decimal input number
 Calculator.prototype.inputDecimal = function() {
-    if (this.waitingForOperand) {
+    if (this.operationComplete) {
+        this.currentValue = '0.';
+        this.accumulator = 0;
+        this.operationComplete = false;
+        this.waitingForOperand = false;
+    } else if (this.waitingForOperand) {
         this.currentValue = '0.';
         this.waitingForOperand = false;
     } else if (this.currentValue.indexOf('.') === -1) {

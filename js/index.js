@@ -1,4 +1,5 @@
 // Created 07/06/2025 By Linus Xiong
+// Edited 7/6/2025 by Joshua, add the clear function
 window.onload = addKeyboard;
 
 // Created 07/06/2025 By Linus Xiong
@@ -62,6 +63,7 @@ const calculatorButtons = [
 ];
 
 // Created 07/06/2025 By Linus Xiong
+// Edited 7/6/2025 by Joshua, add the clear button
 // add all keyboard into html
 function addKeyboard() {
     let keyboard = generateCalculatorButtons();
@@ -71,6 +73,7 @@ function addKeyboard() {
     initializeNumericButtons();
     initializeEqualButton();
     initializeOperatorButtons();
+    initializeClearButton();
 }
 
 // Created 07/06/2025 By Linus Xiong

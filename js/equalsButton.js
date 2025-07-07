@@ -12,6 +12,7 @@ Calculator.prototype.calculate = function() {
         this.accumulator = result;
         this.operator = null;
         this.waitingForOperand = true;
+        this.operationComplete = true;
         this.updateDisplay();
     }
 };
@@ -25,6 +26,7 @@ function initializeEqualButton() {
 }
 
 // Created 07/06/2025 by Linus Xiong
+// Edited 7/6/2025 by Joshua, add a flag to track if the calc is completed
 // Constructor Creation
 function Calculator() {
     this.currentValue = '0';
@@ -32,6 +34,7 @@ function Calculator() {
     this.operator = null;
     this.waitingForOperand = false;
     this.memory = 0;
+    this.operationComplete = false;
 }
 
 // Created 07/06/2025 By Linus Xiong
