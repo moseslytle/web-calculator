@@ -1,8 +1,10 @@
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/6/2025 by Joshua, add the clear function
+// Edited 7/7/2025 by Joshua, fix the bug that equal button not clear the state of calc properly
 window.onload = addKeyboard;
 
 // Created 07/06/2025 By Linus Xiong
+// Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
 const calculatorButtons = [
     // Main button grid
     {
@@ -35,7 +37,7 @@ const calculatorButtons = [
             // row 5
             { classes: ['button', 'number-button', 'zero-button'], name: '0', text: '0' },
             { classes: ['button', 'number-button'], name: 'decimal', text: '.' },
-            { classes: ['button', 'operator-button'], name: 'equals', text: '=' },
+            { classes: ['button', 'equals-button'], name: 'equals', text: '=' },
         ]
     },
 
