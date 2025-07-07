@@ -4,7 +4,6 @@
 // Created 07/06/2025 By Joshua
 // Edited 07/06/2025 By Linus Xiong, change to prototype
 // Edited 7/6/2025 by Joshua, add the case for operator input after euqal
-// Handles all operations
 Calculator.prototype.handleOperator = function(nextOperator) {
     var inputValue = parseFloat(this.currentValue);
     
