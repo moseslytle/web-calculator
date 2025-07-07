@@ -1,5 +1,9 @@
 // Created 7/6/2025 bu Joshua, initial implement the numeric button and the listener
-Calculator.inputNumber = function(number) {
+
+// Created 07/06/2025 By Joshua
+// Edited 07/06/2025 By Linus Xiong, change to prototype
+// handle input number
+Calculator.prototype.inputNumber = function(number) {
     if (this.waitingForOperand) {
         this.currentValue = String(number);
         this.waitingForOperand = false;
@@ -9,12 +13,13 @@ Calculator.inputNumber = function(number) {
     this.updateDisplay();
 };
 
-Calculator.inputDecimal = function() {
-    //start a decimal number with 0.
+// Created 07/06/2025 By Joshua
+// Edited 07/06/2025 By Linus Xiong, change to prototype
+// handle decimal input number
+Calculator.prototype.inputDecimal = function() {
     if (this.waitingForOperand) {
         this.currentValue = '0.';
         this.waitingForOperand = false;
-    // check if there is already a decimal
     } else if (this.currentValue.indexOf('.') === -1) {
         this.currentValue += '.';
     }
@@ -26,11 +31,15 @@ function initializeNumericButtons() {
     //multiple selection for number button
     var numberButtons = document.querySelectorAll('.number-button');
     numberButtons.forEach(function(button) {
-        button.addEventListener('click', function() {calculator.inputNumber(button.getAttribute('name'));});
+        button.addEventListener('click', function() {
+            calculator.inputNumber(button.getAttribute('name'));
+        });
     });
     
     var decimalButton = document.querySelector('[name="decimal"]');
     if (decimalButton) {
-        decimalButton.addEventListener('click', function() {calculator.inputDecimal();});
+        decimalButton.addEventListener('click', function() {
+            calculator.inputDecimal();
+        });
     }
 }

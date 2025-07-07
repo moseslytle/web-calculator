@@ -1,11 +1,17 @@
-// Created 7/6/2025 bu Joshua, initial implement the basic operator functionality
-Calculator.handleOperator = function(nextOperator) {
+// Created 7/6/2025 by Joshua, initial implement the basic operator functionality
+// Edited 07/06/2025 by Linus Xiong, remove the switch statement from performCalculation and replace it with a function mapping table.
+
+// Created 07/06/2025 By Joshua
+// Edited 07/06/2025 By Linus Xiong, change to prototype
+// Handles all operations
+Calculator.prototype.handleOperator = function(nextOperator) {
     var inputValue = parseFloat(this.currentValue);
     
     if (this.accumulator === 0) {
         this.accumulator = inputValue;
     } else if (this.operator) {
-        var result = this.performCalculation();
+        var operatorFunc = this.operatorFunctions[this.operator];
+        var result = operatorFunc(this.accumulator, inputValue);
         this.currentValue = String(result);
         this.accumulator = result;
         this.updateDisplay();
@@ -15,28 +21,39 @@ Calculator.handleOperator = function(nextOperator) {
     this.operator = nextOperator;
 };
 
-Calculator.performCalculation = function() {
-    var inputValue = parseFloat(this.currentValue);
-    var result = this.accumulator;
+// Calculator.performCalculation = function() {
+//     var inputValue = parseFloat(this.currentValue);
+//     var result = this.accumulator;
 
-    switch (this.operator) {
-    case 'add':
-        result = this.accumulator + inputValue;
-        break;
-    case 'subtract':
-        result = this.accumulator - inputValue;
-        break;
-    case 'multiply':
-        result = this.accumulator * inputValue;
-        break;
-    case 'divide':
-        result = this.accumulator / inputValue;
-        break;
-    default:
-        result = inputValue;
+//     switch (this.operator) {
+//     case 'add':
+//         result = this.accumulator + inputValue;
+//         break;
+//     case 'subtract':
+//         result = this.accumulator - inputValue;
+//         break;
+//     case 'multiply':
+//         result = this.accumulator * inputValue;
+//         break;
+//     case 'divide':
+//         result = this.accumulator / inputValue;
+//         break;
+//     default:
+//         result = inputValue;
+//     }
+
+//     return result;
+// };
+
+// Created 07/06/2025 By Linus Xiong
+Calculator.prototype.operatorFunctions = {
+    'add': function(a, b) { return a + b; },
+    'subtract': function(a, b) { return a - b; },
+    'multiply': function(a, b) { return a * b; },
+    'divide': function(a, b) { 
+        if (b === 0) throw new Error('Division by zero');
+        return a / b; 
     }
-
-    return result;
 };
 
 // Event listeners for operator buttons
@@ -45,7 +62,7 @@ function initializeOperatorButtons() {
     var operatorButtons = document.querySelectorAll('.operator-button');
     operatorButtons.forEach(function(button) {
         button.addEventListener('click', function() {
-            Calculator.handleOperator(button.getAttribute('name'));
+            calculator.handleOperator(button.getAttribute('name'));
         });
     });
 }
