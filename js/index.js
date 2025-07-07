@@ -1,0 +1,151 @@
+// Created 07/06/2025 By Linus Xiong
+// Edited 7/6/2025 by Joshua, add the clear function
+// Edited 7/7/2025 by Joshua, fix the bug that equal button not clear the state of calc properly
+window.onload = addKeyboard;
+
+// Created 07/06/2025 By Linus Xiong
+// Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
+const calculatorButtons = [
+    // Main button grid
+    {
+        containerClass: 'button-grid',
+        buttons: [
+            // row 1
+            { classes: ['button', 'function-button'], name: 'clear', text: 'AC' },
+            { classes: ['button', 'function-button'], name: 'plus-minus', text: '+/-' },
+            { classes: ['button', 'function-button'], name: 'percent', text: '%' },
+            { classes: ['button', 'operator-button'], name: 'divide', text: '÷' },
+
+            // row 2
+            { classes: ['button', 'number-button'], name: '7', text: '7' },
+            { classes: ['button', 'number-button'], name: '8', text: '8' },
+            { classes: ['button', 'number-button'], name: '9', text: '9' },
+            { classes: ['button', 'operator-button'], name: 'multiply', text: '×' },
+
+            // row 3
+            { classes: ['button', 'number-button'], name: '4', text: '4' },
+            { classes: ['button', 'number-button'], name: '5', text: '5' },
+            { classes: ['button', 'number-button'], name: '6', text: '6' },
+            { classes: ['button', 'operator-button'], name: 'subtract', text: '−' },
+
+            // row 4
+            { classes: ['button', 'number-button'], name: '1', text: '1' },
+            { classes: ['button', 'number-button'], name: '2', text: '2' },
+            { classes: ['button', 'number-button'], name: '3', text: '3' },
+            { classes: ['button', 'operator-button'], name: 'add', text: '+' },
+
+            // row 5
+            { classes: ['button', 'number-button', 'zero-button'], name: '0', text: '0' },
+            { classes: ['button', 'number-button'], name: 'decimal', text: '.' },
+            { classes: ['button', 'equals-button'], name: 'equals', text: '=' },
+        ]
+    },
+
+    // Memory function row
+    {
+        containerClass: 'memory-row',
+        buttons: [
+            { classes: ['button', 'memory-button'], name: 'memory-clear', text: 'MC' },
+            { classes: ['button', 'memory-button'], name: 'memory-recall', text: 'MR' },
+            { classes: ['button', 'memory-button'], name: 'memory-store', text: 'MS' },
+            { classes: ['button', 'memory-button'], name: 'memory-add', text: 'M+' },
+        ]
+    },
+
+    // Scientific Computing Function Row
+    {
+        containerClass: 'scientific-row',
+        buttons: [
+            { classes: ['button', 'scientific-button'], name: 'square-root', text: '√' },
+            { classes: ['button', 'scientific-button'], name: 'power', text: 'x²' },
+            { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
+            { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
+        ]
+    }
+];
+
+// Created 07/06/2025 By Linus Xiong
+// Edited 7/6/2025 by Joshua, add the clear button
+// Edited 7/7/2025 by Joshua, add the plus and minus button initialization
+// Edited 7/7/2025 by Joshua, add the scientific buttons initialization
+// add all keyboard into html
+function addKeyboard() {
+    let keyboard = generateCalculatorButtons();
+    let displayDiv = document.getElementsByName("display")[0];
+    displayDiv.insertAdjacentElement('afterend', keyboard);
+
+    initializeNumericButtons();
+    initializeEqualButton();
+    initializeOperatorButtons();
+    initializeClearButton();
+    initializePlusMinusButton();
+    initializeScientificButtons();
+    initializeMemoryButtons()
+}
+
+// Created 07/06/2025 By Linus Xiong
+// create button dom into html
+function createButton(options = {}) {
+    const {
+        classes = [],
+        spanText = '',
+        name = '',
+    } = options
+    let button = document.createElement("button");
+    if (Array.isArray(classes)) {
+        button.classList.add(...classes);
+    } else if (classes) {
+        button.classList.add(classes);
+    }
+    button.setAttribute('name', name);
+
+    let span = document.createElement('span');
+    span.classList.add('button-text');
+    span.textContent = spanText;
+    button.appendChild(span);
+
+    return button;
+}
+
+// Created 07/06/2025 By Linus Xiong
+// create a button container
+function createButtonContainer(containerData) {
+    let container = document.createElement("div");
+    container.classList.add(containerData.containerClass);
+
+    containerData.buttons.forEach(buttonData => {
+        let button = createButton({
+            classes: buttonData.classes,
+            spanText: buttonData.text,
+            name: buttonData.name
+        });
+        container.appendChild(button);
+    });
+
+    return container;
+}
+
+// Created 07/06/2025 By Linus Xiong
+// generate all calculator buttons
+function generateCalculatorButtons() {
+    let mainContainer = document.createElement("div");
+
+    calculatorButtons.forEach(containerData => {
+        let container = createButtonContainer(containerData);
+        mainContainer.appendChild(container);
+    });
+
+    return mainContainer;
+}
+
+// Created 07/06/2025 By Linus Xiong
+// Basic button click feedback
+document.querySelectorAll('.button').forEach(button => {
+    button.addEventListener('click', function () {
+        // Add visual feedback
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 100);
+    });
+});

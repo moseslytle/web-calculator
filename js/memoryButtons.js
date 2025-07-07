@@ -62,27 +62,28 @@ Calculator.prototype.memorySubtract = function() {
  * 
  * When the button related to a function is pressed, the function is called.
  */
-var memoryButtons = document.querySelectorAll('#memory-buttons button');
-
-memoryButtons.forEach(button => {
-    button.addEventListener("click", function() {
-        var memoryFunction = this.getAttribute('memory');
-        switch(memoryFunction) {
-        case "mc":
-            calculator.memoryClear();
-            break;
-        case "mr":
-            calculator.memoryRecall();
-            break;
-        case "ms":
-            calculator.memoryStore();
-            break;
-        case "mplus":
-            calculator.memoryAdd();
-            break;
-        case "mminus":
-            calculator.memorySubtract();
-            break;
-        }   
+function initializeMemoryButtons() {
+    var memoryButtons = document.querySelectorAll('.memory-button');
+    memoryButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            var memoryFunction = this.getAttribute('name');
+            switch(memoryFunction) {
+                case "memory-clear":
+                    calculator.memoryClear()
+                    break;
+                case "memory-recall":
+                    calculator.memoryRecall();
+                    break;
+                case "memory-store":
+                    calculator.memoryStore();
+                    break;
+                case "memory-add":
+                    calculator.memoryAdd();
+                    break;
+                case "memory-subtract":
+                    calculator.memorySubtract();
+                break;
+            }   
+        });
     });
-});
+}

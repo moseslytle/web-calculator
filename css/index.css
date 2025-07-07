@@ -1,0 +1,202 @@
+/* Created 06/07/2025 By Linus Xiong */
+/* maple-mono-latin-400-normal */
+@font-face {
+    font-family: 'Maple Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@latest/latin-400-normal.woff2) format('woff2'), url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@latest/latin-400-normal.woff) format('woff');
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Maple Mono', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Calculator container */
+.calculator {
+    background: #000;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 350px;
+    max-width: 100%;
+}
+
+/* Display screen */
+.display {
+    background: #000;
+    color: #fff;
+    font-size: 48px;
+    font-weight: 300;
+    text-align: right;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+/* Button grid container */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Base button styles */
+.button {
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 400;
+    height: 70px;
+    width: 70px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Button hover effects */
+.button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.button:active {
+    transform: scale(0.95);
+}
+
+/* Number buttons - dark gray */
+.number-button {
+    background: #333;
+    color: #fff;
+}
+
+.number-button:hover {
+    background: #404040;
+}
+
+/* Operator buttons - orange */
+.operator-button {
+    background: #ff9500;
+    color: #fff;
+    font-weight: 500;
+}
+
+.operator-button:hover {
+    background: #ffb143;
+}
+
+.operator-button.active {
+    background: #fff;
+    color: #ff9500;
+}
+
+/* Function buttons - light gray */
+.function-button {
+    background: #a6a6a6;
+    color: #000;
+    font-weight: 500;
+}
+
+.function-button:hover {
+    background: #bfbfbf;
+}
+
+/* Special styling for zero button - spans two columns */
+.zero-button {
+    grid-column: span 2;
+    border-radius: 35px;
+    width: 152px;
+    justify-content: flex-start;
+    padding-left: 24px;
+}
+
+/* Memory buttons styling */
+.memory-button {
+    background: #666;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.memory-button:hover {
+    background: #777;
+}
+
+/* Additional row for memory functions */
+.memory-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .calculator {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .button {
+        height: 60px;
+        width: 60px;
+        font-size: 24px;
+    }
+
+    .zero-button {
+        width: 132px;
+    }
+
+    .display {
+        font-size: 40px;
+        min-height: 70px;
+    }
+}
+
+/* Button text styling */
+.button-text {
+    pointer-events: none;
+}
+
+/* Scientific functions row (optional) */
+.scientific-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.scientific-button {
+    background: #444;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 15px;
+    height: 40px;
+}
+
+.scientific-button:hover {
+    background: #555;
+}
