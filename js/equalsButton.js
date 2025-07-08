@@ -26,10 +26,12 @@ function initializeEqualButton() {
 }
 
 // Created 07/06/2025 by Linus Xiong
-// Edited 7/6/2025 by Joshua, add a flag to track if the calc is completed
+// Edited 7/6/2025 by Joshua, add a flag to track if the calc is complete
+// Edited 7/7/2025 by Paulina, added memoryValue.
 // Constructor Creation
 function Calculator() {
     this.currentValue = '0';
+    this.memoryValue = 0;
     this.accumulator = 0;
     this.operator = null;
     this.waitingForOperand = false;

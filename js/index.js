@@ -5,6 +5,7 @@ window.onload = addKeyboard;
 
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
+// Edited 7/7/2025 by Paulina, memory subtract button implemented
 const calculatorButtons = [
     // Main button grid
     {
@@ -47,7 +48,7 @@ const calculatorButtons = [
         buttons: [
             { classes: ['button', 'memory-button'], name: 'memory-clear', text: 'MC' },
             { classes: ['button', 'memory-button'], name: 'memory-recall', text: 'MR' },
-            { classes: ['button', 'memory-button'], name: 'memory-store', text: 'MS' },
+            { classes: ['button', 'memory-button'], name: 'memory-subtract', text: 'M-' },
             { classes: ['button', 'memory-button'], name: 'memory-add', text: 'M+' },
         ]
     },
