@@ -3,7 +3,7 @@
 
 // Created 07/06/2025 By Joshua
 // Edited 07/06/2025 By Linus Xiong, change to prototype
-// operate calculate
+// Operate calculate
 Calculator.prototype.calculate = function() {
     if (this.operator && !this.waitingForOperand) {
         var operatorFunc = this.operatorFunctions[this.operator];
@@ -40,7 +40,7 @@ function Calculator() {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// update current value to display
+// Update current value to display
 Calculator.prototype.updateDisplay = function() {
     document.getElementsByName('display')[0].textContent = this.currentValue;
 };

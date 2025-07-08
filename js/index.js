@@ -1,11 +1,13 @@
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/6/2025 by Joshua, add the clear function
 // Edited 7/7/2025 by Joshua, fix the bug that equal button not clear the state of calc properly
+// Edited 7/8/2025 bu Joshua, fix the decimal display bug
 window.onload = addKeyboard;
 
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
 // Edited 7/7/2025 by Paulina, memory subtract button implemented
+// Edited 7/8/2025 bu Joshua, fix the decimal display bug
 const calculatorButtons = [
     // Main button grid
     {
@@ -37,7 +39,7 @@ const calculatorButtons = [
 
             // row 5
             { classes: ['button', 'number-button', 'zero-button'], name: '0', text: '0' },
-            { classes: ['button', 'number-button'], name: 'decimal', text: '.' },
+            { classes: ['button'], name: 'decimal', text: '.' },
             { classes: ['button', 'equals-button'], name: 'equals', text: '=' },
         ]
     },
@@ -70,7 +72,7 @@ const calculatorButtons = [
 // Edited 7/7/2025 by Joshua, add the plus and minus button initialization
 // Edited 7/7/2025 by Joshua, add the scientific buttons initialization
 // Edited 7/7/2025 by Paulina, added Memory buttons initialization
-// add all keyboard into html
+// Add all keyboard into html
 function addKeyboard() {
     let keyboard = generateCalculatorButtons();
     let displayDiv = document.getElementsByName("display")[0];
@@ -86,7 +88,7 @@ function addKeyboard() {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// create button dom into html
+// Create button dom into html
 function createButton(options = {}) {
     const {
         classes = [],
@@ -110,7 +112,7 @@ function createButton(options = {}) {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// create a button container
+// Create a button container
 function createButtonContainer(containerData) {
     let container = document.createElement("div");
     container.classList.add(containerData.containerClass);
@@ -128,7 +130,7 @@ function createButtonContainer(containerData) {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// generate all calculator buttons
+// Generate all calculator buttons
 function generateCalculatorButtons() {
     let mainContainer = document.createElement("div");
 

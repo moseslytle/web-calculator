@@ -1,19 +1,28 @@
 // Created 7/6/2025 bu Joshua, initial implement the numeric button and the listener
+// Note: Using decimal as a subclass of number button isn't ideal, decimal have unique logic, and methods will be mixed to handle input
 
 // Created 07/06/2025 By Joshua
 // Edited 07/06/2025 By Linus Xiong, change to prototype
 // Edited 7/6/2025 by Joshua, add the case for number input after euqal
-// handle input number
+// Handle input number
 Calculator.prototype.inputNumber = function(number) {
+    // Case 1: User hit equals and then starts typing a new number
+    // Reset everything and start fresh with the new number
     if (this.operationComplete) {
         this.currentValue = String(number);
         this.accumulator = 0;
         this.operationComplete = false;
         this.waitingForOperand = false;
-    } else if (this.waitingForOperand) {
+    } 
+    // Case 2: User select an operator and now entering the second number
+    // Replace the display with the new number (don't append)
+    else if (this.waitingForOperand) {
         this.currentValue = String(number);
         this.waitingForOperand = false;
-    } else {
+    } 
+    // Case 3: User is typing digits for the current number
+    // Replace '0' with the digit, or append digit to existing number
+    else {
         this.currentValue = this.currentValue === '0' ? String(number) : this.currentValue + number;
     }
     this.updateDisplay();
@@ -21,17 +30,25 @@ Calculator.prototype.inputNumber = function(number) {
 
 // Created 07/06/2025 By Joshua
 // Edited 07/06/2025 By Linus Xiong, change to prototype
-// handle decimal input number
+// Handle decimal input number
 Calculator.prototype.inputDecimal = function() {
+    // Case 1: User hit equals and then hit decimal
+    // Start a new number with '0.'
     if (this.operationComplete) {
         this.currentValue = '0.';
         this.accumulator = 0;
         this.operationComplete = false;
         this.waitingForOperand = false;
-    } else if (this.waitingForOperand) {
+    } 
+    // Case 2: User select an operator and then hit decimal
+    // Start the second number with '0.'
+    else if (this.waitingForOperand) {
         this.currentValue = '0.';
         this.waitingForOperand = false;
-    } else if (this.currentValue.indexOf('.') === -1) {
+    } 
+    // Case 3: Adding decimal to current number
+    // Only add decimal if the number doesn't have one
+    else if (this.currentValue.indexOf('.') === -1) {
         this.currentValue += '.';
     }
     this.updateDisplay();
