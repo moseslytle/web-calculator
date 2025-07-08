@@ -82,7 +82,7 @@ function addKeyboard() {
     initializeClearButton();
     initializePlusMinusButton();
     initializeScientificButtons();
-    initializeMemoryButtons()
+    initializeMemoryButtons();
 }
 
 // Created 07/06/2025 By Linus Xiong
