@@ -2,6 +2,7 @@
 // Edited 7/6/2025 by Joshua, add the clear function
 // Edited 7/7/2025 by Joshua, fix the bug that equal button not clear the state of calc properly
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
+// Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator
 window.onload = addKeyboard;
 
 // Created 07/06/2025 By Linus Xiong
@@ -87,6 +88,7 @@ function addKeyboard() {
     initializeScientificButtons();
     initializeMemoryButtons();
     initializePercentageButton();
+    initializeKeyboardSupport();
 }
 
 // Created 07/06/2025 By Linus Xiong
