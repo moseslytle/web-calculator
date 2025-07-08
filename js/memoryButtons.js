@@ -2,6 +2,7 @@
 // Edited 07/05/2025 by Paulina Salazar - added parseFloat and String to get proper number.
 // Edited 07/06/2025 by Paulina Salazar - implemented event listeners.
 // Edited 07/07/2025 by Paulina Salazar - updated documentation, added memoryButton function, added waitingForOperand to memoryClear().
+// Edited 07/08/2025 by Paulina Salazar - implemented cleaner version of event listeners.
 
 /**
  * Created 07/03/2025 by Paulina Salazar
@@ -78,36 +79,36 @@ Calculator.prototype.memorySubtract = function() {
 }
 
 /**
+ * Created 07/08/2025 by Paulina Salazar
+ * 
+ * Assigns a function to each memory button.
+ * 
+ * @modifies currentValue or memoryValue with function operation
+ * @ensures memory functions (MC, MR, MS, M+, M-) all have an assigned button
+ */
+Calculator.prototype.memoryFunctions = {
+    'memory-clear': Calculator.prototype.memoryClear,
+    'memory-recall': Calculator.prototype.memoryRecall,
+    'memory-store': Calculator.prototype.memoryStore,
+    'memory-add': Calculator.prototype.memoryAdd,
+    'memory-subtract': Calculator.prototype.memorySubtract
+};
+
+/**
  * Created 07/06/2025 by Paulina Salazar
  * Edited 07/07/2025 by Paulina Salazar - changed attribute names and function name to align with other files
+ * Editedf 07/08/2025 by Paulina Salazar - cleaned up implementation
  * 
  * When the button related to a function is pressed, the function is called
  * 
- * @modifies currentValue or memoryValue with function operation
+ * @modifies currentValue or memoryValue if button is pressed
  * @ensures memory functions (MC, MR, MS, M+, M-) are triggered with button press
  */
 function initializeMemoryButtons() {
     var memoryButtons = document.querySelectorAll('.memory-button');
-    memoryButtons.forEach(button => {
+    memoryButtons.forEach(function(button) {
         button.addEventListener("click", function() {
-            var memoryFunction = this.getAttribute('name');
-            switch(memoryFunction) {
-                case "memory-clear":
-                    calculator.memoryClear()
-                    break;
-                case "memory-recall":
-                    calculator.memoryRecall();
-                    break;
-                case "memory-store":
-                    calculator.memoryStore();
-                    break;
-                case "memory-add":
-                    calculator.memoryAdd();
-                    break;
-                case "memory-subtract":
-                    calculator.memorySubtract();
-                break;
-            }   
+            calculator.memoryFunctions[button.getAttribute('name')].call(calculator);
         });
     });
 }
