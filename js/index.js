@@ -65,6 +65,15 @@ const calculatorButtons = [
             { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
             { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
         ]
+    },
+
+    // Mathematical Constants Row
+    {
+        containerClass: 'constants-row',
+        buttons: [
+            { classes: ['button', 'constant-button'], name: 'pi', text: 'π' },
+            { classes: ['button', 'constant-button'], name: 'e', text: 'e' },
+        ]
     }
 ];
 
@@ -89,6 +98,7 @@ function addKeyboard() {
     initializeMemoryButtons();
     initializePercentageButton();
     initializeKeyboardSupport();
+    initializeConstantButtons();
 }
 
 // Created 07/06/2025 By Linus Xiong
