@@ -37,6 +37,7 @@ Calculator.prototype.memoryRecall = function() {
  * Created 07/03/2025 by Paulina Salazar
  * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
  * Edited 07/07/2025 by Paulina Salazar - updated documentation
+ * Edited 07/08/2025 by Paulina Salazar - added error handling.
  * 
  * Stores the displayed value in memory, used for MS calculator function
  * 
@@ -44,14 +45,21 @@ Calculator.prototype.memoryRecall = function() {
  * @ensures memoryValue is updated to currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryStore = function() {
-    this.memoryValue = parseFloat(this.currentValue);
-    this.waitingForOperand = true;
+    const newValue = parseFloat(this.currentValue);
+    if (isNaN(newValue)) {
+        this.currentValue = 'Error';
+        this.updateDisplay();
+    } else {
+        this.memoryValue = newValue;
+        this.waitingForOperand = true;
+    }
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
  * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
  * Edited 07/07/2025 by Paulina Salazar - updated documentation
+ * Edited 07/08/2025 by Paulina Salazar - added error handling.
  * 
  * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function
  * 
@@ -59,14 +67,21 @@ Calculator.prototype.memoryStore = function() {
  * @ensures memoryValue is updated with added currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryAdd = function() {
-    this.memoryValue += parseFloat(this.currentValue);
-    this.waitingForOperand = true;
+    const newValue = parseFloat(this.currentValue);
+    if (isNaN(newValue)) {
+        this.currentValue = 'Error';
+        this.updateDisplay();
+    } else {
+        this.memoryValue += newValue;
+        this.waitingForOperand = true;
+    }
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
  * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
  * Edited 07/07/2025 by Paulina Salazar - updated documentation
+ * Edited 07/08/2025 by Paulina Salazar - added error handling.
  * 
  * Subtracts the displayed value from the memory value, updating the memory value, used for M- calculator function
  * 
@@ -74,8 +89,14 @@ Calculator.prototype.memoryAdd = function() {
  * @ensures memoryValue is updated with subtracted currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memorySubtract = function() {
-    this.memoryValue -= parseFloat(this.currentValue);
-    this.waitingForOperand = true;
+    const newValue = parseFloat(this.currentValue);
+    if (isNaN(newValue)) {
+        this.currentValue = 'Error';
+        this.updateDisplay();
+    } else {
+        this.memoryValue -= newValue;
+        this.waitingForOperand = true;
+    }
 }
 
 /**
