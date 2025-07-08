@@ -1,66 +1,90 @@
 // Created 07/03/2025 by Paulina Salazar
 // Edited 07/05/2025 by Paulina Salazar - added parseFloat and String to get proper number.
 // Edited 07/06/2025 by Paulina Salazar - implemented event listeners.
+// Edited 07/07/2025 by Paulina Salazar - updated documentation, added memoryButton function, added waitingForOperand to memoryClear().
 
 /**
  * Created 07/03/2025 by Paulina Salazar
+ * Edited 07/07/2025 by Paulina Salazar - calculator is ready for operation after memory is cleared
  * 
- * Memory is cleared, used for MC calculator function.
- * Stored memory value is set to 0.
+ * Memory is cleared, used for MC calculator function
+ * 
+ * @modifies memoryValue, waitingForOperand
+ * @ensures memoryValue is set to 0, and calculator is ready for operation
  */
 Calculator.prototype.memoryClear = function() {
     this.memoryValue = 0;
+    this.waitingForOperand = true;
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
- * Edited 07/05/2025 by Paulina Salazar - changed to return string of value.
+ * Edited 07/05/2025 by Paulina Salazar - changed to return string of value, updated documentation
  * 
- * Recalls the value stored in memory, used for MR calculator function.
+ * Recalls the value stored in memory, used for MR calculator function
+ * 
+ * @modifies currentValue, waitingForOperand
+ * @ensures currentValue is updated to memoryValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryRecall = function() {
-    this.displayValue = String(this.memoryValue);
+    this.currentValue = String(this.memoryValue);
     this.waitingForOperand = true;
     this.updateDisplay();
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
- * Edited 07/05/2025 by Paulina Salazar - changed to save as float value.
+ * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
+ * Edited 07/07/2025 by Paulina Salazar - updated documentation
  * 
- * Stores the displayed value in memory, used for MS calculator function.
+ * Stores the displayed value in memory, used for MS calculator function
+ * 
+ * @modifies memoryValue, waitingForOperand
+ * @ensures memoryValue is updated to currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryStore = function() {
-    this.memoryValue = parseFloat(this.displayValue);
+    this.memoryValue = parseFloat(this.currentValue);
     this.waitingForOperand = true;
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
- * Edited 07/05/2025 by Paulina Salazar - changed to save as float value.
+ * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
+ * Edited 07/07/2025 by Paulina Salazar - updated documentation
  * 
- * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function.
+ * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function
+ * 
+ * @modifies memoryValue, waitingForOperand
+ * @ensures memoryValue is updated with added currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryAdd = function() {
-    this.memoryValue += parseFloat(this.displayValue);
+    this.memoryValue += parseFloat(this.currentValue);
     this.waitingForOperand = true;
 }
 
 /**
  * Created 07/03/2025 by Paulina Salazar
- * Edited 07/05/2025 by Paulina Salazar - changed to save as float value.
+ * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
+ * Edited 07/07/2025 by Paulina Salazar - updated documentation
  * 
- * Subtracts the displayed value from the memory value, updating the memory value, used for M- calculator function.
+ * Subtracts the displayed value from the memory value, updating the memory value, used for M- calculator function
+ * 
+ * @modifies memoryValue, waitingForOperand
+ * @ensures memoryValue is updated with subtracted currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memorySubtract = function() {
-    this.memoryValue -= parseFloat(this.displayValue);
+    this.memoryValue -= parseFloat(this.currentValue);
     this.waitingForOperand = true;
 }
 
 /**
  * Created 07/06/2025 by Paulina Salazar
+ * Edited 07/07/2025 by Paulina Salazar - changed attribute names and function name to align with other files
  * 
- * When the button related to a function is pressed, the function is called.
+ * When the button related to a function is pressed, the function is called
+ * 
+ * @modifies currentValue or memoryValue with function operation
+ * @ensures memory functions (MC, MR, MS, M+, M-) are triggered with button press
  */
 function initializeMemoryButtons() {
     var memoryButtons = document.querySelectorAll('.memory-button');

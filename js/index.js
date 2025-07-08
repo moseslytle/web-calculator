@@ -68,6 +68,7 @@ const calculatorButtons = [
 // Edited 7/6/2025 by Joshua, add the clear button
 // Edited 7/7/2025 by Joshua, add the plus and minus button initialization
 // Edited 7/7/2025 by Joshua, add the scientific buttons initialization
+// Edited 7/7/2025 by Paulina, added Memory buttons initialization
 // add all keyboard into html
 function addKeyboard() {
     let keyboard = generateCalculatorButtons();
