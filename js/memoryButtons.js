@@ -10,7 +10,8 @@
  * 
  * Memory is cleared, used for MC calculator function
  * 
- * @modifies memoryValue, waitingForOperand
+ * @modifies memoryValue with 0
+ * @modifies waitingForOperand to true
  * @ensures memoryValue is set to 0, and calculator is ready for operation
  */
 Calculator.prototype.memoryClear = function() {
@@ -24,7 +25,8 @@ Calculator.prototype.memoryClear = function() {
  * 
  * Recalls the value stored in memory, used for MR calculator function
  * 
- * @modifies currentValue, waitingForOperand
+ * @modifies currentValue with value from memoryValue
+ * @modifies waitingForOperand to true
  * @ensures currentValue is updated to memoryValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryRecall = function() {
@@ -41,7 +43,8 @@ Calculator.prototype.memoryRecall = function() {
  * 
  * Stores the displayed value in memory, used for MS calculator function
  * 
- * @modifies memoryValue, waitingForOperand
+ * @modifies memoryValue with new value from currentValue
+ * @modifies waitingForOperand to true
  * @ensures memoryValue is updated to currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryStore = function() {
@@ -63,7 +66,8 @@ Calculator.prototype.memoryStore = function() {
  * 
  * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function
  * 
- * @modifies memoryValue, waitingForOperand
+ * @modifies memoryValue with new value added from currentValue
+ * @modifies waitingForOperand to true
  * @ensures memoryValue is updated with added currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memoryAdd = function() {
@@ -85,7 +89,8 @@ Calculator.prototype.memoryAdd = function() {
  * 
  * Subtracts the displayed value from the memory value, updating the memory value, used for M- calculator function
  * 
- * @modifies memoryValue, waitingForOperand
+ * @modifies memoryValue with new value subtracted from currentValue
+ * @modifies waitingForOperand to true
  * @ensures memoryValue is updated with subtracted currentValue, and calculator is ready for operation
  */
 Calculator.prototype.memorySubtract = function() {
@@ -120,10 +125,10 @@ Calculator.prototype.memoryFunctions = {
  * Edited 07/07/2025 by Paulina Salazar - changed attribute names and function name to align with other files
  * Editedf 07/08/2025 by Paulina Salazar - cleaned up implementation
  * 
- * When the button related to a function is pressed, the function is called
+ * Initializes event listeners for the memory buttons (M+, M-, MC, MS, MR)
  * 
- * @modifies currentValue or memoryValue if button is pressed
- * @ensures memory functions (MC, MR, MS, M+, M-) are triggered with button press
+ * @modifies DOM event listeners for M+, M-, MC, MS, and MR buttons
+ * @ensures Memory buttons trigger their respective functions
  */
 function initializeMemoryButtons() {
     var memoryButtons = document.querySelectorAll('.memory-button');
