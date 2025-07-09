@@ -42,26 +42,11 @@ function initializeEqualButton() {
     }
 }
 
-// Created 07/06/2025 by Linus Xiong
-// Edited 7/6/2025 by Joshua, add a flag to track if the calc is completed
-// Edited 7/7/2025 by Paulina, added memoryValue.
-// Constructor Creation
-function Calculator() {
-    this.currentValue = '0';
-    this.memoryValue = 0;
-    this.accumulator = 0;
-    this.operator = null;
-    this.waitingForOperand = false;
-    this.operationComplete = false;
-}
-
 // Created 07/06/2025 By Linus Xiong
 // Update current value to display
 Calculator.prototype.updateDisplay = function() {
     document.getElementsByName('display')[0].textContent = this.currentValue;
 };
-
-var calculator = new Calculator();
 
 // Used for testing purposes, must export calculator.
 module.exports = Calculator;
