@@ -1,6 +1,7 @@
 // Created 7/8/2025 by Moses Lytle - Mathematical constants for calculator
 // Edited 7/8/2025 by Moses Lytle - Added mathematical constants π and e
 // Edited 7/8/2025 by Moses Lytle - Added mathematical functions abs ln factorial reciprocal
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
 /**
  * Created by Moses Lytle 7/8/2025
@@ -15,6 +16,7 @@ Calculator.prototype.insertPi = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -30,6 +32,7 @@ Calculator.prototype.insertE = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -110,6 +113,7 @@ Calculator.prototype.reciprocal = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -132,6 +136,7 @@ Calculator.prototype.absoluteValue = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -154,6 +159,7 @@ Calculator.prototype.naturalLog = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -182,4 +188,5 @@ Calculator.prototype.factorial = function () {
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
+    this.updateClearButtonText();
 };

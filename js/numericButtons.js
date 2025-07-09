@@ -1,10 +1,17 @@
-// Created 7/6/2025 bu Joshua, initial implement the numeric button and the listener
+// Created 7/6/2025 by Joshua, initial implement the numeric button and the listener
 // Note: Using decimal as a subclass of number button isn't ideal, decimal have unique logic, and methods will be mixed to handle input
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
-// Created 07/06/2025 By Joshua
-// Edited 07/06/2025 By Linus Xiong, change to prototype
-// Edited 7/6/2025 by Joshua, add the case for number input after euqal
-// Handle input number
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * Edited 7/6/2025 by Linus Xiong - change to prototype
+ * Edited 7/6/2025 by Joshua Zhang - add the case for number input after equal
+ * 
+ * Handles numeric input from number buttons
+ * 
+ * @modifies currentValue, accumulator, operationComplete, waitingForOperand
+ * @ensures number input handled for all calculator states and situations
+ */
 Calculator.prototype.inputNumber = function(number) {
     // Case 1: User hit equals and then starts typing a new number
     // Reset everything and start fresh with the new number
@@ -26,11 +33,18 @@ Calculator.prototype.inputNumber = function(number) {
         this.currentValue = this.currentValue === '0' ? String(number) : this.currentValue + number;
     }
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
-// Created 07/06/2025 By Joshua
-// Edited 07/06/2025 By Linus Xiong, change to prototype
-// Handle decimal input number
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * Edited 7/6/2025 by Linus Xiong - change to prototype
+ * 
+ * Handle decimal point input from decimal button
+ * 
+ * @modifies currentValue, accumulator, operationComplete, waitingForOperand
+ * @ensures decimal point is added only once
+ */
 Calculator.prototype.inputDecimal = function() {
     // Case 1: User hit equals and then hit decimal
     // Start a new number with '0.'
@@ -52,9 +66,17 @@ Calculator.prototype.inputDecimal = function() {
         this.currentValue += '.';
     }
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
-// Event listeners for numeric buttons
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * 
+ * Initializes event listeners for numeric and decimal buttons
+ * 
+ * @modifies DOM event listeners for number and decimal buttons
+ * @ensures numeric buttons trigger inputNumber and decimal button triggers inputDecimal
+ */
 function initializeNumericButtons() {
     //multiple selection for number button
     var numberButtons = document.querySelectorAll('.number-button');

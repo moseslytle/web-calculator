@@ -2,6 +2,7 @@
 
 /**
  * Created 07/08/2025 by Paulina Salazar
+ * Edited 7/9/2025 by Joshua, add updateClearButtonText call
  * 
  * Convert's user's input into a percentage
  * 
@@ -18,6 +19,7 @@ Calculator.prototype.percentage = function() {
   }
   this.updateDisplay();
   this.waitingForOperand = true;
+  this.updateClearButtonText();
 };
 
 /**

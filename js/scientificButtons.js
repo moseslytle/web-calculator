@@ -1,8 +1,9 @@
 // Created 7/7/2025 by Joshua, initial implement the scientific buttons including square and square root
 // Edited 7/8/2025 by Paulina, implemented sine and cosine buttons
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
 /**
- * Created 07/07/2925 by Joshua Zhang
+ * Created 7/7/2025 by Joshua Zhang
  * 
  * Computes the square of the current value and updates the displayed value
  * 
@@ -17,11 +18,12 @@ Calculator.prototype.square = function() {
     this.currentValue = String(result);
     this.operationComplete = true;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
- * Created 07/07/2925 by Joshua Zhang
- * Edited 07/07/2025 by Joshua Zhang = fix decimal bug for non-perfect squares
+ * Created 7/7/2025 by Joshua Zhang
+ * Edited 07/07/2025 by Joshua Zhang, fix decimal bug for non-perfect squares
  * 
  * Computes the square root of the current value and updates the displayed value
  * 
@@ -45,6 +47,7 @@ Calculator.prototype.squareRoot = function () {
   }
   this.operationComplete = true;
   this.updateDisplay();
+  this.updateClearButtonText();
 };
 
 /**
@@ -69,6 +72,7 @@ Calculator.prototype.sin = function () {
     }
     this.operationComplete = true;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**
@@ -93,6 +97,7 @@ Calculator.prototype.cos = function () {
     }
     this.operationComplete = true;
     this.updateDisplay();
+    this.updateClearButtonText();
 };
 
 /**

@@ -1,9 +1,16 @@
-// Created 7/6/2025 bu Joshua, initial implement the equal button and the listener
+// Created 7/6/2025 by Joshua, initial implement the equal button and the listener
 // Edited 07/06/2025 By Linus Xiong, Remove the switch statement from performCalculation and replace it with a function mapping table
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
-// Created 07/06/2025 By Joshua
-// Edited 07/06/2025 By Linus Xiong, change to prototype
-// Operate calculate
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * Edited 7/6/2025 by Linus Xiong - change to prototype
+ * 
+ * Performs the pending calculation using the stored operator
+ * 
+ * @modifies currentValue, accumulator, operator, waitingForOperand, operationComplete
+ * @ensures calculation is performed and result is displayed if operator exist
+ */
 Calculator.prototype.calculate = function() {
     if (this.operator && !this.waitingForOperand) {
         var operatorFunc = this.operatorFunctions[this.operator];
@@ -14,10 +21,18 @@ Calculator.prototype.calculate = function() {
         this.waitingForOperand = true;
         this.operationComplete = true;
         this.updateDisplay();
+        this.updateClearButtonText();
     }
 };
 
-// Event listener for equal button
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * 
+ * Initializes event listener for the equals button
+ * 
+ * @modifies DOM event listeners for equals button
+ * @ensures equals button triggers calculate function when clicked
+ */
 function initializeEqualButton() {
     var equalsButton = document.querySelector('[name="equals"]');
     if (equalsButton) {
@@ -26,7 +41,7 @@ function initializeEqualButton() {
 }
 
 // Created 07/06/2025 by Linus Xiong
-// Edited 7/6/2025 by Joshua, add a flag to track if the calc is complete
+// Edited 7/6/2025 by Joshua, add a flag to track if the calc is completed
 // Edited 7/7/2025 by Paulina, added memoryValue.
 // Constructor Creation
 function Calculator() {

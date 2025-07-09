@@ -1,10 +1,18 @@
 // Created 7/6/2025 by Joshua, initial implement the basic operator functionality
 // Edited 07/06/2025 by Linus Xiong, remove the switch statement from performCalculation and replace it with a function mapping table.
 // Edited 7/6/2025 by Joshua, add the clear function
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
-// Created 07/06/2025 By Joshua
-// Edited 07/06/2025 By Linus Xiong, change to prototype
-// Edited 7/6/2025 by Joshua, add the case for operator input after euqal
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * Edited 7/6/2025 by Linus Xiong - change to prototype
+ * Edited 7/6/2025 by Joshua Zhang - add the case for operator input after equal
+ * 
+ * Handle operator button clicks and performs calculations for chained operations
+ * 
+ * @modifies accumulator, operationComplete, currentValue, operator, waitingForOperand
+ * @ensures operator is stored and second calculations are performed
+ */
 Calculator.prototype.handleOperator = function(nextOperator) {
     var inputValue = parseFloat(this.currentValue);
     
@@ -31,6 +39,7 @@ Calculator.prototype.handleOperator = function(nextOperator) {
     
     this.waitingForOperand = true;
     this.operator = nextOperator;
+    this.updateClearButtonText();
 };
 
 
@@ -45,7 +54,14 @@ Calculator.prototype.operatorFunctions = {
     }
 };
 
-// Event listeners for operator buttons
+/**
+ * Created 7/6/2025 by Joshua Zhang
+ * 
+ * Initializes event listeners for binary operator buttons
+ * 
+ * @modifies DOM event listeners for operator buttons
+ * @ensures operator buttons trigger handleOperator function when clicked
+ */
 function initializeOperatorButtons() {
     //multiple selection for operator button
     var operatorButtons = document.querySelectorAll('.operator-button');

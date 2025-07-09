@@ -3,6 +3,7 @@
 // Edited 07/06/2025 by Paulina Salazar - implemented event listeners.
 // Edited 07/07/2025 by Paulina Salazar - updated documentation, added memoryButton function, added waitingForOperand to memoryClear().
 // Edited 07/08/2025 by Paulina Salazar - implemented cleaner version of event listeners.
+// Edited 7/9/2025 by Joshua, add updateClearButtonText
 
 /**
  * Created 07/03/2025 by Paulina Salazar
@@ -33,6 +34,7 @@ Calculator.prototype.memoryRecall = function() {
     this.currentValue = String(this.memoryValue);
     this.waitingForOperand = true;
     this.updateDisplay();
+    this.updateClearButtonText();
 }
 
 /**
@@ -52,6 +54,7 @@ Calculator.prototype.memoryStore = function() {
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
         this.updateDisplay();
+        this.updateClearButtonText();
     } else {
         this.memoryValue = newValue;
         this.waitingForOperand = true;
@@ -75,6 +78,7 @@ Calculator.prototype.memoryAdd = function() {
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
         this.updateDisplay();
+        this.updateClearButtonText();
     } else {
         this.memoryValue += newValue;
         this.waitingForOperand = true;
@@ -98,6 +102,7 @@ Calculator.prototype.memorySubtract = function() {
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
         this.updateDisplay();
+        this.updateClearButtonText();
     } else {
         this.memoryValue -= newValue;
         this.waitingForOperand = true;
