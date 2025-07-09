@@ -73,6 +73,17 @@ const calculatorButtons = [
         buttons: [
             { classes: ['button', 'constant-button'], name: 'pi', text: 'π' },
             { classes: ['button', 'constant-button'], name: 'e', text: 'e' },
+            { classes: ['button', 'function-button'], name: 'reciprocal', text: '1/x' },
+            { classes: ['button', 'function-button'], name: 'abs', text: '|x|' },
+        ]
+    },
+
+    // Additional Functions Row
+    {
+        containerClass: 'functions-row',
+        buttons: [
+            { classes: ['button', 'function-button'], name: 'ln', text: 'ln' },
+            { classes: ['button', 'function-button'], name: 'factorial', text: 'n!' },
         ]
     }
 ];
