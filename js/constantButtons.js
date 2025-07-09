@@ -2,6 +2,12 @@
 // Edited 7/8/2025 by Moses Lytle - Added mathematical constants π and e
 // Edited 7/8/2025 by Moses Lytle - Added mathematical functions abs ln factorial reciprocal
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 7/9/2025 by Moses Lytle - Added jest test support
+
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./equalsButton.js');
+}
 
 /**
  * Created by Moses Lytle 7/8/2025
@@ -176,7 +182,7 @@ Calculator.prototype.factorial = function () {
     if (isNaN(currentNumber) || currentNumber < 0 || currentNumber !== Math.floor(currentNumber)) {
         this.currentValue = 'Error';
     } else if (currentNumber > 170) {
-        this.currentValue = 'Infinity'; // Factorial gets too large maybe change this in the future
+        this.currentValue = 'Infinity'; // Factorial gets too large; maybe change this in the future
     } else {
         var result = 1;
         for (var i = 1; i <= currentNumber; i++) {
