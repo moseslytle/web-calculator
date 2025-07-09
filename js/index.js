@@ -3,7 +3,9 @@
 // Edited 7/7/2025 by Joshua, fix the bug that equal button not clear the state of calc properly
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator
-window.onload = addKeyboard;
+// Edited 7/9/2025 By Linus, remove other initialization functions and add the initializeApp function to initialize the app
+
+
 
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
@@ -90,6 +92,49 @@ const calculatorButtons = [
     }
 ];
 
+
+// Created 07/06/2025 By Linus Xiong
+const initializeApp = async () => {
+    try {
+        await initializeNumericButtons();
+        await initializeEqualButton();
+        await initializeOperatorButtons();
+        await initializeClearButton();
+        await initializePlusMinusButton();
+        await initializeScientificButtons();
+        await initializeMemoryButtons();
+        await initializePercentageButton();
+        await initializeKeyboardSupport();
+        await initializeConstantButtons();
+        console.log('Application initialization completed successfully.');
+    } catch (error) {
+        console.error('Initialization failed:', error);
+    }
+};
+
+// Created 07/06/2025 by Linus Xiong
+// Edited 7/6/2025 by Joshua, add a flag to track if the calc is completed
+// Edited 7/7/2025 by Paulina, added memoryValue.
+// Constructor Creation
+function Calculator() {
+    this.currentValue = '0';
+    this.memoryValue = 0;
+    this.accumulator = 0;
+    this.operator = null;
+    this.waitingForOperand = false;
+    this.operationComplete = false;
+}
+
+var calculator = new Calculator();
+
+document.addEventListener('DOMContentLoaded', () => {
+    calculator.addKeyboard();
+    // Initialize the application after the DOM is fully loaded
+    console.log('DOM fully loaded and parsed. Initializing application...');
+    // Call the main initialization function
+    initializeApp();
+});
+
 // Created 07/06/2025 By Linus Xiong
 // Edited 7/6/2025 by Joshua, add the clear button
 // Edited 7/7/2025 by Joshua, add the plus and minus button initialization
@@ -97,26 +142,31 @@ const calculatorButtons = [
 // Edited 7/7/2025 by Paulina, added Memory buttons initialization
 // Edited 7/8/2025 by Paulina, added percentage button initialization
 // Edited 7/8/2025 by Moses, add all keyboard into html and constant buttons
-function addKeyboard() {
-    let keyboard = generateCalculatorButtons();
+// Edited 7/9/2025 By Linus, remove other initialization functions and add the initializeApp function to initialize the app
+
+/**
+ * Adds a keyboard interface to the calculator by generating buttons and initializing event handlers
+ * @function addKeyboard
+ * @returns {void}
+ */
+Calculator.prototype.addKeyboard = function () {
+    let keyboard = calculator.generateCalculatorContainers();
     let displayDiv = document.getElementsByName("display")[0];
     displayDiv.insertAdjacentElement('afterend', keyboard);
-
-    initializeNumericButtons();
-    initializeEqualButton();
-    initializeOperatorButtons();
-    initializeClearButton();
-    initializePlusMinusButton();
-    initializeScientificButtons();
-    initializeMemoryButtons();
-    initializePercentageButton();
-    initializeKeyboardSupport();
-    initializeConstantButtons();
 }
 
 // Created 07/06/2025 By Linus Xiong
-// Create button dom into html
-function createButton(options = {}) {
+/**
+ * Creates a button DOM element with specified options
+ * @function createButton
+ * @param {Object} [options={}] - Configuration options for the button
+ * @param {string[]|string} [options.classes=[]] - CSS classes to apply to the button
+ * @param {string} [options.spanText=''] - Text content for the button's span element
+ * @param {string} [options.name=''] - Name attribute for the button
+ * @returns {HTMLButtonElement} The created button element
+ * @author Linus Xiong
+ */
+Calculator.prototype.createButton = function (options = {}) {
     const {
         classes = [],
         spanText = '',
@@ -139,13 +189,24 @@ function createButton(options = {}) {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// Create a button container
-function createButtonContainer(containerData) {
+/**
+ * Creates a container div with multiple buttons based on provided data
+ * @function createButtonContainer
+ * @param {Object} containerData - Configuration object for the container
+ * @param {string} containerData.containerClass - CSS class for the container
+ * @param {Object[]} containerData.buttons - Array of button configuration objects
+ * @param {string[]|string} containerData.buttons[].classes - CSS classes for the button
+ * @param {string} containerData.buttons[].text - Display text for the button
+ * @param {string} containerData.buttons[].name - Name attribute for the button
+ * @returns {HTMLDivElement} The created container element with buttons
+ * @author Linus Xiong
+ */
+Calculator.prototype.createButtonContainer = function (containerData) {
     let container = document.createElement("div");
     container.classList.add(containerData.containerClass);
 
     containerData.buttons.forEach(buttonData => {
-        let button = createButton({
+        let button = calculator.createButton({
             classes: buttonData.classes,
             spanText: buttonData.text,
             name: buttonData.name
@@ -157,12 +218,17 @@ function createButtonContainer(containerData) {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// Generate all calculator buttons
-function generateCalculatorButtons() {
+/**
+ * Generates the complete calculator button layout by creating containers for all button groups
+ * @function generateCalculatorContainers
+ * @returns {HTMLDivElement} The main container element containing all calculator buttons
+ * @author Linus Xiong
+ */
+Calculator.prototype.generateCalculatorContainers = function () {
     let mainContainer = document.createElement("div");
 
     calculatorButtons.forEach(containerData => {
-        let container = createButtonContainer(containerData);
+        let container = calculator.createButtonContainer(containerData);
         mainContainer.appendChild(container);
     });
 
@@ -170,7 +236,12 @@ function generateCalculatorButtons() {
 }
 
 // Created 07/06/2025 By Linus Xiong
-// Basic button click feedback
+/**
+ * Adds click event listeners to all calculator buttons for visual feedback
+ * @function
+ * @returns {void}
+ * @author Linus Xiong
+ */
 document.querySelectorAll('.button').forEach(button => {
     button.addEventListener('click', function () {
         // Add visual feedback
@@ -180,3 +251,5 @@ document.querySelectorAll('.button').forEach(button => {
         }, 100);
     });
 });
+
+
