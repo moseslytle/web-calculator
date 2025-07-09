@@ -4,6 +4,12 @@
 // Edited 07/07/2025 by Paulina Salazar - updated documentation, added memoryButton function, added waitingForOperand to memoryClear().
 // Edited 07/08/2025 by Paulina Salazar - implemented cleaner version of event listeners.
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 07/09/2025 by Paulina Salazar - added Jest test environment requirements.
+
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./equalsButton.js');
+}
 
 /**
  * Created 07/03/2025 by Paulina Salazar

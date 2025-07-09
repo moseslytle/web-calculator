@@ -1,5 +1,7 @@
 // Created 7/6/2025 by Joshua, initial implement the equal button and the listener
 // Edited 07/06/2025 By Linus Xiong, Remove the switch statement from performCalculation and replace it with a function mapping table
+// Edited 07/07/2025 by Paulina Salazar - added memoryValue to calculator.
+// Edited 07/09/2025 by Paulina Salazar - export Calculator for testing purposes.
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 
 /**
@@ -50,7 +52,6 @@ function Calculator() {
     this.accumulator = 0;
     this.operator = null;
     this.waitingForOperand = false;
-    this.memory = 0;
     this.operationComplete = false;
 }
 
@@ -61,3 +62,6 @@ Calculator.prototype.updateDisplay = function() {
 };
 
 var calculator = new Calculator();
+
+// Used for testing purposes, must export calculator.
+module.exports = Calculator;
