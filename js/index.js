@@ -10,6 +10,7 @@ window.onload = addKeyboard;
 // Edited 7/7/2025 by Paulina, memory subtract button implemented
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator and add constant buttons
+// Edited 7/9/2025 by Moses Lytle, add constant buttons styling. 
 const calculatorButtons = [
     // Main button grid
     {
@@ -70,21 +71,21 @@ const calculatorButtons = [
 
     // Mathematical Constants Row
     {
-        containerClass: 'constants-row',
+        containerClass: 'scientific-row',
         buttons: [
-            { classes: ['button', 'constant-button'], name: 'pi', text: 'π' },
-            { classes: ['button', 'constant-button'], name: 'e', text: 'e' },
-            { classes: ['button', 'function-button'], name: 'reciprocal', text: '1/x' },
-            { classes: ['button', 'function-button'], name: 'abs', text: '|x|' },
+            { classes: ['button', 'scientific-button'], name: 'pi', text: 'π' },
+            { classes: ['button', 'scientific-button'], name: 'e', text: 'e' },
+            { classes: ['button', 'scientific-button'], name: 'reciprocal', text: '1/x' },
+            { classes: ['button', 'scientific-button'], name: 'abs', text: '|x|' },
         ]
     },
 
     // Additional Functions Row
     {
-        containerClass: 'functions-row',
+        containerClass: 'scientific-row',
         buttons: [
-            { classes: ['button', 'function-button'], name: 'ln', text: 'ln' },
-            { classes: ['button', 'function-button'], name: 'factorial', text: 'n!' },
+            { classes: ['button', 'scientific-button'], name: 'ln', text: 'ln' },
+            { classes: ['button', 'scientific-button'], name: 'factorial', text: 'n!' },
         ]
     }
 ];
