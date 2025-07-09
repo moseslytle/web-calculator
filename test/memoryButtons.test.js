@@ -12,8 +12,9 @@ describe('Calculator Memory Function Tests', () => {
     calculator.currentValue = '0';
     calculator.waitingForOperand = false;
 
-    // updateDisplay is mocked for testing only
+    // updateDisplay and updateClearButtonText is mocked for testing only
     calculator.updateDisplay = jest.fn();
+    calculator.updateClearButtonText = jest.fn();
   });
 
   test('memoryClear function sets memoryValue to 0 and waitingForOperand to true', () => {
@@ -33,8 +34,9 @@ describe('Calculator Memory Function Tests', () => {
 
     expect(calculator.currentValue).toBe('10');
     expect(calculator.waitingForOperand).toBe(true);
-    // mock updateDisplay but test it is being called
+    // mock updateDisplay and updateClearButtonText but test it is being called
     expect(calculator.updateDisplay).toHaveBeenCalled();
+    expect(calculator.updateClearButtonText).toHaveBeenCalled();
   });
 
   test('memoryStore function stores currentValue in memoryValue and sets waitingForOperand to true', () => {
