@@ -9,6 +9,7 @@ window.onload = addKeyboard;
 // Edited 7/7/2025 by Joshua, remove operator button from euqals, fix the bug that equal button not clear the state of calc properly
 // Edited 7/7/2025 by Paulina, memory subtract button implemented
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
+// Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator and add constant buttons
 const calculatorButtons = [
     // Main button grid
     {
@@ -94,7 +95,7 @@ const calculatorButtons = [
 // Edited 7/7/2025 by Joshua, add the scientific buttons initialization
 // Edited 7/7/2025 by Paulina, added Memory buttons initialization
 // Edited 7/8/2025 by Paulina, added percentage button initialization
-// Add all keyboard into html
+// Edited 7/8/2025 by Moses, add all keyboard into html and constant buttons
 function addKeyboard() {
     let keyboard = generateCalculatorButtons();
     let displayDiv = document.getElementsByName("display")[0];
