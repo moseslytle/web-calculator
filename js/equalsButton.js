@@ -1,8 +1,8 @@
-// Created 7/6/2025 by Joshua, initial implement the equal button and the listener
+// Created 07/06/2025 by Joshua, initial implement the equal button and the listener
 // Edited 07/06/2025 By Linus Xiong, Remove the switch statement from performCalculation and replace it with a function mapping table
 // Edited 07/07/2025 by Paulina Salazar - added memoryValue to calculator.
 // Edited 07/09/2025 by Paulina Salazar - export Calculator for testing purposes.
-// Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 07/09/2025 by Joshua, add updateClearButtonText
 
 // Used for testing environment, loads Calculator for testing purposes.
 if (typeof module !== 'undefined' && typeof require !== 'undefined') {
