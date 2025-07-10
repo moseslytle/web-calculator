@@ -5,6 +5,7 @@
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator
 // Edited 7/9/2025 By Linus, remove other initialization functions and add the initializeApp function to initialize the app
 // Edited 7/9/2025 by Paulina, added tangent button
+// Edited 7/9/2025 By Linus, add toggleScientificMode
 
 
 // Created 07/06/2025 By Linus Xiong

@@ -2,6 +2,7 @@
 // Edited 7/8/2025 by Paulina, implemented sine and cosine buttons
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 // Edited 7/9/2025 by Paulina, implemented tangent button
+// Edited 7/9/2025 By Linus, implemented tanh
 
 // Used for testing environment, loads Calculator for testing purposes.
 if (typeof module !== 'undefined' && typeof require !== 'undefined') {
