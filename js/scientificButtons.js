@@ -44,7 +44,7 @@ Calculator.prototype.squareRoot = function () {
   } else {
     const root = Math.sqrt(n);
     const intLen = Math.trunc(root).toString().length;
-    const displayWidth = 10;
+    const displayWidth = 18;
     const decPlaces = Math.max(0, displayWidth - intLen - 1); // minus 1 for the dot
     this.currentValue = root
       .toFixed(decPlaces)
