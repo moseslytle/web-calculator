@@ -1,5 +1,6 @@
 /* Created 06/07/2025 By Linus Xiong */
 /* maple-mono-latin-400-normal */
+/* Edited 07/09/2025 by Moses Lytle - Modified fisplay to allow more digits to be observed with a scroll.  */
 @font-face {
     font-family: 'Maple Mono';
     font-style: normal;
@@ -45,11 +46,9 @@ body {
     margin-bottom: 20px;
     border-radius: 10px;
     min-height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    overflow: hidden;
-    word-wrap: break-word;
+    overflow-x: auto;
+    white-space: nowrap;
+    line-height: 80px;
 }
 
 /* Button grid container */
