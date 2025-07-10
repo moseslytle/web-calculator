@@ -101,6 +101,7 @@ body {
     overflow-x: auto;
     white-space: nowrap;
     line-height: 80px;
+    scrollbar-width: none;
 }
 
 /* Button grid container */

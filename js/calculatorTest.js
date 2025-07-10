@@ -11,6 +11,7 @@ function Calculator() {
     this.operator = null;
     this.waitingForOperand = false;
     this.operationComplete = false;
+    this.scientificMode = false;
 }
 
 module.exports = Calculator;

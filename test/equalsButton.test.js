@@ -1,6 +1,4 @@
 // Created 07/09/2025 by Joshua Zhang
-
-const Calculator = require('../js/calculatorTest.js');
 require('../js/equalsButton.js');
 require('../js/operators.js');
 

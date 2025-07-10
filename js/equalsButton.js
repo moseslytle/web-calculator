@@ -53,6 +53,3 @@ function initializeEqualButton() {
 Calculator.prototype.updateDisplay = function () {
     document.getElementsByName('display')[0].textContent = this.currentValue;
 };
-
-// Used for testing purposes, must export calculator.
-module.exports = Calculator;

@@ -1,6 +1,7 @@
 // Created 7/9/2025 By Linus
 
 /**
+ * Created 7/9/2025 By Linus
  * History Manager - Independent module for managing calculation history
  */
 function HistoryManager() {
@@ -10,6 +11,7 @@ function HistoryManager() {
 }
 
 /**
+ * Created 7/9/2025 By Linus
  * Loads calculation history from localStorage
  * 
  * @function loadHistory
@@ -23,6 +25,7 @@ HistoryManager.prototype.loadHistory = function () {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Saves a calculation to history
  * 
  * @function saveCalculation
@@ -43,6 +46,7 @@ HistoryManager.prototype.saveCalculation = function (item) {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Clears all calculation history
  * 
  * @function clearHistory
@@ -56,6 +60,7 @@ HistoryManager.prototype.clearHistory = function () {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Deletes a specific history item by index
  * 
  * @function deleteItem
@@ -70,6 +75,7 @@ HistoryManager.prototype.deleteItem = function (index) {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Gets all calculation history records
  * 
  * @function getHistory
@@ -85,6 +91,7 @@ const historyManager = new HistoryManager();
 const originalCalculate = Calculator.prototype.calculate;
 
 /**
+ * Created 7/9/2025 By Linus
  * Enhanced calculation method that adds history recording to existing calculation logic
  * Calls original calculation logic then saves history record
  * 
@@ -103,6 +110,7 @@ Calculator.prototype.calculateWithHistory = function () {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Saves a calculation record to history
  * 
  * @function saveToHistory
@@ -125,11 +133,9 @@ Calculator.prototype.saveToHistory = function (prev, op, current, result) {
     historyManager.saveCalculation(historyItem);
 };
 
-/**
- * History UI Control Functions
- */
 
 /**
+ * Created 7/9/2025 By Linus
  * Opens the history modal dialog
  * 
  * @function openHistoryModal
@@ -147,6 +153,7 @@ HistoryManager.prototype.openHistoryModal = function () {
 }
 
 /**
+ * Created 7/9/2025 By Linus
  * Closes the history modal dialog
  * 
  * @function closeHistoryModal
@@ -162,6 +169,7 @@ HistoryManager.prototype.closeHistoryModal = function () {
 }
 
 /**
+ * Created 7/9/2025 By Linus
  * Renders the history list in the modal
  * 
  * @function renderHistoryList
@@ -196,6 +204,7 @@ HistoryManager.prototype.renderHistoryList = function () {
 
 
 /**
+ * Created 7/9/2025 By Linus
  * Clears all calculation history after user confirmation
  * 
  * @function clearHistory
@@ -212,6 +221,7 @@ HistoryManager.prototype.confirmClearHistory = function () {
 
 
 /**
+ * Created 7/9/2025 By Linus
  * Button mapping object
  * 
  * @type {Object.<string, Function>}
@@ -226,16 +236,19 @@ HistoryManager.prototype.buttons = {
 };
 
 /**
+ * Created 7/9/2025 By Linus
  * Initializes event listeners for all history manager buttons.
  * 
  * @function initializeHistoryManagerButton
  */
 function initializeHistoryManagerButton() {
     var historyButtons = document.querySelectorAll('[name^="history-"]');
-    console.log(historyButtons);
     historyButtons.forEach(function(button) {
         button.addEventListener("click", function() {
             historyManager.buttons[button.getAttribute('name')].call(historyManager);
         });
     });
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = HistoryManager;
 }

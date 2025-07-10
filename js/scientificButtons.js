@@ -133,8 +133,32 @@ Calculator.prototype.tan = function () {
 };
 
 /**
+ * Created 07/09/2025 by Linus Xiong
+ * 
+ * Computes the hyperbolic tangent of the current value and updates the displayed value
+ * 
+ * @modifies currentValue with the computation of hyperbolic tangent
+ * @modifies operationComplete to true
+ * 
+ * @ensures currentValue has the correct tanh(currentValue)
+ */
+Calculator.prototype.tanh = function () {
+    const n = Number(this.currentValue);
+    if (isNaN(n)) {
+        this.currentValue = 'Error';
+    } else {
+        const result = Math.tanh(n);
+        this.currentValue = result.toFixed(8).replace(/\.?0+$/, '');
+    }
+    this.operationComplete = true;
+    this.updateDisplay();
+    this.updateClearButtonText();
+};
+
+/**
  * Created 07/07/2025 by Joshua Zhang
  * Edited 07/08/2025 by Paulina Salazar - added sine and cosine event listeners
+ * Edited 07/09/2025 By Linus - added tanh event listeners
  * Edited 07/09/2025 by Paulina Salazar - added tangent event listeners
  * 
  * Initializes event listeners for the scientific calculator buttons (squared, square root, sine, and cosine)
@@ -188,6 +212,14 @@ function initializeScientificButtons() {
     if (tanButton) {
         tanButton.addEventListener('click', function () {
             calculator.tan();
+        });
+    }
+
+    // Hyperbolic tangent button
+    var tanhButton = document.querySelector('[name="tanh"]');
+    if (tanhButton) {
+        tanhButton.addEventListener('click', function () {
+            calculator.tanh();
         });
     }
 }
