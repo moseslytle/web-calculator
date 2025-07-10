@@ -15,7 +15,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined') {
  * @modifies currentValue
  * @ensures currentValue sign is toggled due to the current states
  */
-Calculator.prototype.togglePlusMinus = function() {
+Calculator.prototype.togglePlusMinus = function () {
     if (this.currentValue !== '0') {
         if (this.currentValue.charAt(0) === '-') {
             this.currentValue = this.currentValue.substring(1);
@@ -38,7 +38,7 @@ Calculator.prototype.togglePlusMinus = function() {
 function initializePlusMinusButton() {
     var plusMinusButton = document.querySelector('[name="plus-minus"]');
     if (plusMinusButton) {
-        plusMinusButton.addEventListener('click', function() {
+        plusMinusButton.addEventListener('click', function () {
             calculator.togglePlusMinus();
         });
     }
