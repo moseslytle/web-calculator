@@ -50,30 +50,6 @@ Calculator.prototype.memoryRecall = function () {
  * Edited 07/07/2025 by Paulina Salazar - updated documentation
  * Edited 07/08/2025 by Paulina Salazar - added error handling.
  * 
- * Stores the displayed value in memory, used for MS calculator function
- * 
- * @modifies memoryValue with new value from currentValue
- * @modifies waitingForOperand to true
- * @ensures memoryValue is updated to currentValue, and calculator is ready for operation
- */
-Calculator.prototype.memoryStore = function () {
-    const newValue = parseFloat(this.currentValue);
-    if (isNaN(newValue)) {
-        this.currentValue = 'Error';
-        this.updateDisplay();
-        this.updateClearButtonText();
-    } else {
-        this.memoryValue = newValue;
-        this.waitingForOperand = true;
-    }
-}
-
-/**
- * Created 07/03/2025 by Paulina Salazar
- * Edited 07/05/2025 by Paulina Salazar - changed to save as float value
- * Edited 07/07/2025 by Paulina Salazar - updated documentation
- * Edited 07/08/2025 by Paulina Salazar - added error handling.
- * 
  * Adds the displayed value and the memory value, updating the memory value, used for M+ calculator function
  * 
  * @modifies memoryValue with new value added from currentValue
@@ -127,7 +103,6 @@ Calculator.prototype.memorySubtract = function () {
 Calculator.prototype.memoryFunctions = {
     'memory-clear': Calculator.prototype.memoryClear,
     'memory-recall': Calculator.prototype.memoryRecall,
-    'memory-store': Calculator.prototype.memoryStore,
     'memory-add': Calculator.prototype.memoryAdd,
     'memory-subtract': Calculator.prototype.memorySubtract
 };

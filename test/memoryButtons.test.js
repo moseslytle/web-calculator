@@ -54,8 +54,9 @@ describe('Calculator Memory Function Tests', () => {
     calculator.memoryStore();
 
     expect(calculator.currentValue).toBe('Error');
-    // mock updateDisplay but test it is being called
+    // mock updateDisplay and updateClearButtonText but test it is being called
     expect(calculator.updateDisplay).toHaveBeenCalled();
+    expect(calculator.updateClearButtonText).toHaveBeenCalled();
   });
 
   test('memoryAdd function adds currentValue to memoryValue and sets waitingForOperand to true', () => {
@@ -74,8 +75,9 @@ describe('Calculator Memory Function Tests', () => {
     calculator.memoryAdd();
 
     expect(calculator.currentValue).toBe('Error');
-    // mock updateDisplay but test it is being called
+    // mock updateDisplay and updateClearButtonText but test it is being called
     expect(calculator.updateDisplay).toHaveBeenCalled();
+    expect(calculator.updateClearButtonText).toHaveBeenCalled();
   });
 
   test('memorySubtract function subtracts currentValue from memoryValue and sets waitingForOperand to true', () => {
@@ -94,6 +96,8 @@ describe('Calculator Memory Function Tests', () => {
     calculator.memorySubtract();
 
     expect(calculator.currentValue).toBe('Error');
+    // mock updateDisplay and updateClearButtonText but test it is being called
     expect(calculator.updateDisplay).toHaveBeenCalled();
+    expect(calculator.updateClearButtonText).toHaveBeenCalled();
   });
 });

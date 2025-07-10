@@ -1,6 +1,7 @@
 // Created 7/7/2025 by Joshua, initial implement the scientific buttons including square and square root
 // Edited 7/8/2025 by Paulina, implemented sine and cosine buttons
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 7/9/2025 by Paulina, implemented tangent button
 
 // Used for testing environment, loads Calculator for testing purposes.
 if (typeof module !== 'undefined' && typeof require !== 'undefined') {
@@ -73,7 +74,7 @@ Calculator.prototype.sin = function () {
         // Convert degrees to radians
         const radians = n * Math.PI / 180;
         const result = Math.sin(radians);
-        this.currentValue = result.toFixed(8).replace(/\.?0+$/, '');
+        this.currentValue = result.toString();
     }
     this.operationComplete = true;
     this.updateDisplay();
@@ -98,8 +99,34 @@ Calculator.prototype.cos = function () {
         // Convert degrees to radians
         const radians = n * Math.PI / 180;
         const result = Math.cos(radians);
-        this.currentValue = result.toFixed(8).replace(/\.?0+$/, '');
+        this.currentValue = result.toString();
     }
+    this.operationComplete = true;
+    this.updateDisplay();
+    this.updateClearButtonText();
+};
+
+/**
+ * Created 07/09/2025 by Paulina Salazar
+ * 
+ * Computes the tangent of the current value and updates that value to the display
+ * 
+ * @modifies currentValue with the computation of tangent
+ * @modifies operationComplete to true 
+ * 
+ * @ensures currentValue has the correct tan(currentValue)
+ */
+Calculator.prototype.tan = function () {
+    const n = Number(this.currentValue);
+    if (isNaN(n)) {
+        this.currentValue = 'Error';
+    } else {
+        // Convert degrees to radians
+        const radians = n * Math.PI / 180;
+        const result = Math.tan(radians);
+        this.currentValue = result.toString();
+    }
+
     this.operationComplete = true;
     this.updateDisplay();
     this.updateClearButtonText();
@@ -108,6 +135,7 @@ Calculator.prototype.cos = function () {
 /**
  * Created 07/07/2025 by Joshua Zhang
  * Edited 07/08/2025 by Paulina Salazar - added sine and cosine event listeners
+ * Edited 07/09/2025 by Paulina Salazar - added tangent event listeners
  * 
  * Initializes event listeners for the scientific calculator buttons (squared, square root, sine, and cosine)
  * 
@@ -152,6 +180,14 @@ function initializeScientificButtons() {
     if (modeButton) {
         modeButton.addEventListener('click', function () {
             calculator.toggleScientificMode();
+        });
+    }
+
+    // Tangent button
+    var tanButton = document.querySelector('[name="tan"]');
+    if (tanButton) {
+        tanButton.addEventListener('click', function () {
+            calculator.tan();
         });
     }
 }

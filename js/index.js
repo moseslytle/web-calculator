@@ -4,7 +4,7 @@
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator
 // Edited 7/9/2025 By Linus, remove other initialization functions and add the initializeApp function to initialize the app
-
+// Edited 7/9/2025 by Paulina, added tangent button
 
 
 // Created 07/06/2025 By Linus Xiong
@@ -83,7 +83,7 @@ const calculatorButtons = [
             { classes: ['button', 'scientific-button'], name: 'pi', text: 'π' },
             { classes: ['button', 'scientific-button'], name: 'e', text: 'e' },
             { classes: ['button', 'scientific-button'], name: 'reciprocal', text: '1/x' },
-            { classes: ['button', 'scientific-button'], name: 'abs', text: '|x|' },
+            { classes: ['button', 'scientific-button'], name: 'tan', text: 'tan' },
             { classes: ['button', 'scientific-button'], name: 'ln', text: 'ln' },
             { classes: ['button', 'scientific-button'], name: 'factorial', text: 'n!' },
         ]
@@ -95,6 +95,7 @@ const calculatorButtons = [
         buttons: [
             { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
             { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
+            { classes: ['button', 'scientific-button'], name: 'abs', text: '|x|' },
         ]
     }
 ];
