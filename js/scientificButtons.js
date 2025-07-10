@@ -141,4 +141,12 @@ function initializeScientificButtons() {
             calculator.cos();
         });
     }
+
+    // mode button
+    var modeButton = document.querySelector('[name="mode"]');
+    if (modeButton) {
+        modeButton.addEventListener('click', function () {
+            calculator.toggleScientificMode();
+        });
+    }
 }

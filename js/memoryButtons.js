@@ -143,9 +143,9 @@ Calculator.prototype.memoryFunctions = {
  * @ensures Memory buttons trigger their respective functions
  */
 function initializeMemoryButtons() {
-    var memoryButtons = document.querySelectorAll('.memory-button');
-    memoryButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
+    var memoryButtons = document.querySelectorAll('[name^="memory-"]');
+    memoryButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
             calculator.memoryFunctions[button.getAttribute('name')].call(calculator);
         });
     });

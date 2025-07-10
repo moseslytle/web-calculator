@@ -41,7 +41,7 @@ Calculator.prototype.calculate = function () {
 function initializeEqualButton() {
     var equalsButton = document.querySelector('[name="equals"]');
     if (equalsButton) {
-        equalsButton.addEventListener('click', function () { calculator.calculate(); });
+        equalsButton.addEventListener('click', function() {calculator.calculateWithHistory();});
     }
 }
 

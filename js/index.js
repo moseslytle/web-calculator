@@ -56,31 +56,23 @@ const calculatorButtons = [
             { classes: ['button', 'operator-button'], name: 'add', text: '+' },
 
             // row 5
-            { classes: ['button', 'number-button', 'zero-button'], name: '0', text: '0' },
-            { classes: ['button'], name: 'decimal', text: '.' },
-            { classes: ['button', 'equals-button'], name: 'equals', text: '=' },
+            { classes: ['button', 'dark-button'], name: 'mode', text: '<i class="fa-solid fa-calculator" style="color: #ffffff;"></i>', icon: true },
+            { classes: ['button', 'number-button'], name: '0', text: '0' },
+            { classes: ['button', 'dark-button'], name: 'decimal', text: '.' },
+            { classes: ['button'], name: 'equals', text: '=' },
         ]
     },
 
     // Memory function row
     {
-        containerClass: 'memory-row',
-        buttons: [
-            { classes: ['button', 'memory-button'], name: 'memory-clear', text: 'MC' },
-            { classes: ['button', 'memory-button'], name: 'memory-recall', text: 'MR' },
-            { classes: ['button', 'memory-button'], name: 'memory-subtract', text: 'M-' },
-            { classes: ['button', 'memory-button'], name: 'memory-add', text: 'M+' },
-        ]
-    },
-
-    // Scientific Computing Function Row
-    {
         containerClass: 'scientific-row',
         buttons: [
+            { classes: ['button', 'scientific-button'], name: 'memory-clear', text: 'MC' },
+            { classes: ['button', 'scientific-button'], name: 'memory-recall', text: 'MR' },
+            { classes: ['button', 'scientific-button'], name: 'memory-subtract', text: 'M-' },
+            { classes: ['button', 'scientific-button'], name: 'memory-add', text: 'M+' },
             { classes: ['button', 'scientific-button'], name: 'square-root', text: '√' },
             { classes: ['button', 'scientific-button'], name: 'power', text: 'x²' },
-            { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
-            { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
         ]
     },
 
@@ -92,15 +84,17 @@ const calculatorButtons = [
             { classes: ['button', 'scientific-button'], name: 'e', text: 'e' },
             { classes: ['button', 'scientific-button'], name: 'reciprocal', text: '1/x' },
             { classes: ['button', 'scientific-button'], name: 'abs', text: '|x|' },
+            { classes: ['button', 'scientific-button'], name: 'ln', text: 'ln' },
+            { classes: ['button', 'scientific-button'], name: 'factorial', text: 'n!' },
         ]
     },
 
-    // Additional Functions Row
+    // Scientific Computing Function Row
     {
         containerClass: 'scientific-row',
         buttons: [
-            { classes: ['button', 'scientific-button'], name: 'ln', text: 'ln' },
-            { classes: ['button', 'scientific-button'], name: 'factorial', text: 'n!' },
+            { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
+            { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
         ]
     }
 ];
@@ -119,6 +113,13 @@ const initializeApp = async () => {
         await initializePercentageButton();
         await initializeKeyboardSupport();
         await initializeConstantButtons();
+        await initializeHistoryManagerButton();
+
+        // Initially hide scientific rows
+        const scientificRows = document.querySelectorAll('.scientific-row');
+        scientificRows.forEach(row => {
+            row.classList.add('hidden');
+        });
         console.log('Application initialization completed successfully.');
     } catch (error) {
         console.error('Initialization failed:', error);
@@ -136,6 +137,7 @@ function Calculator() {
     this.operator = null;
     this.waitingForOperand = false;
     this.operationComplete = false;
+    this.scientificMode = false;
 }
 
 var calculator = new Calculator();
@@ -146,6 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('DOM fully loaded and parsed. Initializing application...');
     // Call the main initialization function
     initializeApp();
+
 });
 
 // Created 07/06/2025 By Linus Xiong
@@ -174,16 +177,18 @@ Calculator.prototype.addKeyboard = function () {
  * @function createButton
  * @param {Object} [options={}] - Configuration options for the button
  * @param {string[]|string} [options.classes=[]] - CSS classes to apply to the button
- * @param {string} [options.spanText=''] - Text content for the button's span element
+ * @param {string} [options.text=''] - Text content for the button's span element
  * @param {string} [options.name=''] - Name attribute for the button
+ * @param {string} [options.icon=flase] - icon attribute for the button
  * @returns {HTMLButtonElement} The created button element
  * @author Linus Xiong
  */
 Calculator.prototype.createButton = function (options = {}) {
     const {
         classes = [],
-        spanText = '',
+        text = '',
         name = '',
+        icon = false,
     } = options
     let button = document.createElement("button");
     if (Array.isArray(classes)) {
@@ -192,11 +197,15 @@ Calculator.prototype.createButton = function (options = {}) {
         button.classList.add(classes);
     }
     button.setAttribute('name', name);
+    if (icon) {
+        button.innerHTML = text;
+    } else {
+        let span = document.createElement('span');
+        span.classList.add('button-text');
+        span.textContent = text;
+        button.appendChild(span);
+    }
 
-    let span = document.createElement('span');
-    span.classList.add('button-text');
-    span.textContent = spanText;
-    button.appendChild(span);
 
     return button;
 }
@@ -221,8 +230,9 @@ Calculator.prototype.createButtonContainer = function (containerData) {
     containerData.buttons.forEach(buttonData => {
         let button = calculator.createButton({
             classes: buttonData.classes,
-            spanText: buttonData.text,
-            name: buttonData.name
+            text: buttonData.text,
+            name: buttonData.name,
+            icon: buttonData.icon,
         });
         container.appendChild(button);
     });
@@ -265,4 +275,16 @@ document.querySelectorAll('.button').forEach(button => {
     });
 });
 
+
+Calculator.prototype.toggleScientificMode = function () {
+    this.scientificMode = !this.scientificMode;
+    const scientificRows = document.querySelectorAll('.scientific-row');
+    scientificRows.forEach(row => {
+        if (this.scientificMode) {
+            row.classList.remove('hidden');
+        } else {
+            row.classList.add('hidden');
+        }
+    });
+};
 
