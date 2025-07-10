@@ -2,6 +2,12 @@
 // Edited 07/06/2025 by Linus Xiong, remove the switch statement from performCalculation and replace it with a function mapping table.
 // Edited 7/6/2025 by Joshua, add the clear function
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 7/9/2025 by Joshua Zhang, refactor chaining operations to use this.calculate()
+
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./calculatorTest.js');
+}
 
 /**
  * Created 7/6/2025 by Joshua Zhang
@@ -30,11 +36,7 @@ Calculator.prototype.handleOperator = function(nextOperator) {
     // Case 3: Chaining operations
     // Execute the second operation
     else if (this.operator) {
-        var operatorFunc = this.operatorFunctions[this.operator];
-        var result = operatorFunc(this.accumulator, inputValue);
-        this.currentValue = String(result);
-        this.accumulator = result;
-        this.updateDisplay();
+        this.calculate();
     }
     
     this.waitingForOperand = true;

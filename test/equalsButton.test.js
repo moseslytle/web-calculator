@@ -1,6 +1,8 @@
 // Created 07/10/2025 by Joshua Zhang
 
-const Calculator = require('../js/calculator.js');
+const Calculator = require('../js/calculatorTest.js');
+require('../js/equalsButton.js');
+require('../js/operators.js');
 
 describe('Calculator Equals Button Tests', () => {
     let calculator;
@@ -9,7 +11,7 @@ describe('Calculator Equals Button Tests', () => {
         calculator = new Calculator();
         calculator.currentValue = '0';
         calculator.accumulator = 0;
-        calculator.currentOperator = null;
+        calculator.operator = null;
         calculator.waitingForOperand = false;
         calculator.operationComplete = false;
 
@@ -20,7 +22,7 @@ describe('Calculator Equals Button Tests', () => {
     test('calculate performs addition correctly', () => {
         calculator.accumulator = 5;
         calculator.currentValue = '3';
-        calculator.currentOperator = 'add';
+        calculator.operator = 'add';
 
         calculator.calculate();
 
@@ -32,7 +34,7 @@ describe('Calculator Equals Button Tests', () => {
     test('calculate performs subtraction correctly', () => {
         calculator.accumulator = 10;
         calculator.currentValue = '4';
-        calculator.currentOperator = 'subtract';
+        calculator.operator = 'subtract';
 
         calculator.calculate();
 
@@ -43,7 +45,7 @@ describe('Calculator Equals Button Tests', () => {
     test('calculate performs multiplication correctly', () => {
         calculator.accumulator = 3;
         calculator.currentValue = '4';
-        calculator.currentOperator = 'multiply';
+        calculator.operator = 'multiply';
 
         calculator.calculate();
 
@@ -54,7 +56,7 @@ describe('Calculator Equals Button Tests', () => {
     test('calculate performs division correctly', () => {
         calculator.accumulator = 12;
         calculator.currentValue = '3';
-        calculator.currentOperator = 'divide';
+        calculator.operator = 'divide';
 
         calculator.calculate();
 
@@ -65,7 +67,7 @@ describe('Calculator Equals Button Tests', () => {
     test('calculate handles division by zero', () => {
         calculator.accumulator = 10;
         calculator.currentValue = '0';
-        calculator.currentOperator = 'divide';
+        calculator.operator = 'divide';
 
         expect(() => calculator.calculate()).toThrow('Division by zero');
     });

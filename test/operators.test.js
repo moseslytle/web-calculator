@@ -1,6 +1,7 @@
 // Created 07/10/2025 by Joshua Zhang
 
-const Calculator = require('../js/calculator.js');
+const Calculator = require('../js/calculatorTest.js');
+require('../js/operators.js');
 
 describe('Calculator Operator Tests', () => {
     let calculator;
@@ -9,7 +10,7 @@ describe('Calculator Operator Tests', () => {
         calculator = new Calculator();
         calculator.currentValue = '0';
         calculator.accumulator = 0;
-        calculator.currentOperator = null;
+        calculator.operator = null;
         calculator.waitingForOperand = false;
         calculator.operationComplete = false;
 
@@ -24,19 +25,19 @@ describe('Calculator Operator Tests', () => {
         calculator.handleOperator('add');
 
         expect(calculator.accumulator).toBe(5);
-        expect(calculator.currentOperator).toBe('add');
+        expect(calculator.operator).toBe('add');
         expect(calculator.waitingForOperand).toBe(true);
     });
 
     test('handleOperator chains operations correctly', () => {
         calculator.accumulator = 10;
         calculator.currentValue = '5';
-        calculator.currentOperator = 'add';
+        calculator.operator = 'add';
 
         calculator.handleOperator('multiply');
 
         expect(calculator.calculate).toHaveBeenCalled();
-        expect(calculator.currentOperator).toBe('multiply');
+        expect(calculator.operator).toBe('multiply');
         expect(calculator.waitingForOperand).toBe(true);
     });
 
@@ -47,7 +48,7 @@ describe('Calculator Operator Tests', () => {
         calculator.handleOperator('subtract');
 
         expect(calculator.accumulator).toBe(15);
-        expect(calculator.currentOperator).toBe('subtract');
+        expect(calculator.operator).toBe('subtract');
         expect(calculator.operationComplete).toBe(false);
     });
 

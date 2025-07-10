@@ -1,6 +1,7 @@
 // Created 07/10/2025 by Joshua Zhang
 
-const Calculator = require('../js/calculator.js');
+const Calculator = require('../js/calculatorTest.js');
+require('../js/plusMinusButton.js');
 
 describe('Calculator Plus/Minus Button Tests', () => {
     let calculator;

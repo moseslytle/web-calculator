@@ -2,6 +2,11 @@
 // Note: Using decimal as a subclass of number button isn't ideal, decimal have unique logic, and methods will be mixed to handle input
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./calculatorTest.js');
+}
+
 /**
  * Created 7/6/2025 by Joshua Zhang
  * Edited 7/6/2025 by Linus Xiong - change to prototype

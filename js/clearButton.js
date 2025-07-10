@@ -2,6 +2,10 @@
 // Edited 7/6/2025 by Joshua, add the clear function flag
 // Edited 7/9/2025 by Joshua, implement Apple logic AC/Backspace toggle
 
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./calculatorTest.js');
+}
 /**
  * Created 7/6/2025 by Joshua Zhang
  * 

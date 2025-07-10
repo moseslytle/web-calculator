@@ -1,5 +1,11 @@
 // Created 7/7/2025 by Joshua, initial implement the plus-minus button and the listener
 // Edited 7/9/2025 by Joshua, add updateClearButtonText call
+// Edited 7/9/2025 by Joshua Zhang, fix updateDisplay to always be called
+
+// Used for testing environment, loads Calculator for testing
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./calculatorTest.js');
+}
 
 /**
  * Created 7/7/2025 by Joshua Zhang
@@ -16,9 +22,9 @@ Calculator.prototype.togglePlusMinus = function() {
         } else {
             this.currentValue = '-' + this.currentValue;
         }
-        this.updateDisplay();
         this.updateClearButtonText();
     }
+    this.updateDisplay();
 };
 
 /**

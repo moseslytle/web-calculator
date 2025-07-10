@@ -2,6 +2,11 @@
 // Edited 7/8/2025 by Paulina, implemented sine and cosine buttons
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 
+// Used for testing environment, loads Calculator for testing purposes.
+if (typeof module !== 'undefined' && typeof require !== 'undefined') {
+    Calculator = require('./calculatorTest.js');
+}
+
 /**
  * Created 7/7/2025 by Joshua Zhang
  * 
