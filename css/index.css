@@ -20,9 +20,61 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Maple Mono', Roboto, sans-serif;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    background: #2c2c2c;
+}
+
+/* team Header */
+.team-header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.team-text {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24, #feca57, #ff9ff3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.team-subtitle {
+    color: #bbb;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 /* Calculator container */
@@ -85,12 +137,14 @@ body {
     transform: scale(0.95);
 }
 
-.number-button, .dark-button {
+.number-button,
+.dark-button {
     background: #333;
     color: #fff;
 }
 
-.number-button:hover, .dark-button:hover {
+.number-button:hover,
+.dark-button:hover {
     background: #404040;
 }
 
