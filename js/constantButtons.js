@@ -20,7 +20,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined') {
  * @ensures Calculator displays π
  */
 Calculator.prototype.insertPi = function () {
-    this.currentValue = Math.PI.toString().substring(0, 10);
+    this.currentValue = Math.PI.toString();
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
@@ -36,7 +36,7 @@ Calculator.prototype.insertPi = function () {
  * @ensures Calculator displays e
  */
 Calculator.prototype.insertE = function () {
-    this.currentValue = Math.E.toString().substring(0, 10);
+    this.currentValue = Math.E.toString();
     this.operationComplete = true;
     this.waitingForOperand = false;
     this.updateDisplay();
