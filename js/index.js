@@ -13,6 +13,19 @@
 // Edited 7/8/2025 bu Joshua, fix the decimal display bug
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator and add constant buttons
 // Edited 7/9/2025 by Moses Lytle, add constant buttons styling. 
+// Edited 7/9/2025 by Moses Lytle. add calculator constructor for testing purposes
+
+
+// Calculator constructor for testing purposes
+function Calculator() {
+    this.currentValue = '0';
+    this.memoryValue = 0;
+    this.accumulator = 0;
+    this.operator = null;
+    this.waitingForOperand = false;
+    this.operationComplete = false;
+}
+
 const calculatorButtons = [
     // Main button grid
     {

@@ -4,6 +4,17 @@
 // Edited 07/09/2025 by Paulina Salazar - export Calculator for testing purposes.
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 
+// Calculator constructor for testing purposes
+function Calculator() {
+    this.currentValue = '0';
+    this.memoryValue = 0;
+    this.accumulator = 0;
+    this.operator = null;
+    this.waitingForOperand = false;
+    this.operationComplete = false;
+}
+
+
 /**
  * Created 7/6/2025 by Joshua Zhang
  * Edited 7/6/2025 by Linus Xiong - change to prototype
@@ -13,7 +24,7 @@
  * @modifies currentValue, accumulator, operator, waitingForOperand, operationComplete
  * @ensures calculation is performed and result is displayed if operator exist
  */
-Calculator.prototype.calculate = function() {
+Calculator.prototype.calculate = function () {
     if (this.operator && !this.waitingForOperand) {
         var operatorFunc = this.operatorFunctions[this.operator];
         var result = operatorFunc(this.accumulator, parseFloat(this.currentValue));
@@ -38,13 +49,13 @@ Calculator.prototype.calculate = function() {
 function initializeEqualButton() {
     var equalsButton = document.querySelector('[name="equals"]');
     if (equalsButton) {
-        equalsButton.addEventListener('click', function() {calculator.calculate();});
+        equalsButton.addEventListener('click', function () { calculator.calculate(); });
     }
 }
 
 // Created 07/06/2025 By Linus Xiong
 // Update current value to display
-Calculator.prototype.updateDisplay = function() {
+Calculator.prototype.updateDisplay = function () {
     document.getElementsByName('display')[0].textContent = this.currentValue;
 };
 
