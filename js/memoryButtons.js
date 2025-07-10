@@ -5,10 +5,11 @@
 // Edited 07/08/2025 by Paulina Salazar - implemented cleaner version of event listeners.
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 // Edited 07/09/2025 by Paulina Salazar - added Jest test environment requirements.
+// Edited 07/09/2025 by Moses Lytle - Changed calculator constructor to use calculatorTest.js
 
 // Used for testing environment, loads Calculator for testing purposes.
 if (typeof module !== 'undefined' && typeof require !== 'undefined') {
-    Calculator = require('./equalsButton.js');
+    Calculator = require('./calculatorTest.js');
 }
 
 /**
@@ -21,7 +22,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined') {
  * @modifies waitingForOperand to true
  * @ensures memoryValue is set to 0, and calculator is ready for operation
  */
-Calculator.prototype.memoryClear = function() {
+Calculator.prototype.memoryClear = function () {
     this.memoryValue = 0;
     this.waitingForOperand = true;
 }
@@ -36,7 +37,7 @@ Calculator.prototype.memoryClear = function() {
  * @modifies waitingForOperand to true
  * @ensures currentValue is updated to memoryValue, and calculator is ready for operation
  */
-Calculator.prototype.memoryRecall = function() {
+Calculator.prototype.memoryRecall = function () {
     this.currentValue = String(this.memoryValue);
     this.waitingForOperand = true;
     this.updateDisplay();
@@ -55,7 +56,7 @@ Calculator.prototype.memoryRecall = function() {
  * @modifies waitingForOperand to true
  * @ensures memoryValue is updated to currentValue, and calculator is ready for operation
  */
-Calculator.prototype.memoryStore = function() {
+Calculator.prototype.memoryStore = function () {
     const newValue = parseFloat(this.currentValue);
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
@@ -79,7 +80,7 @@ Calculator.prototype.memoryStore = function() {
  * @modifies waitingForOperand to true
  * @ensures memoryValue is updated with added currentValue, and calculator is ready for operation
  */
-Calculator.prototype.memoryAdd = function() {
+Calculator.prototype.memoryAdd = function () {
     const newValue = parseFloat(this.currentValue);
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
@@ -103,7 +104,7 @@ Calculator.prototype.memoryAdd = function() {
  * @modifies waitingForOperand to true
  * @ensures memoryValue is updated with subtracted currentValue, and calculator is ready for operation
  */
-Calculator.prototype.memorySubtract = function() {
+Calculator.prototype.memorySubtract = function () {
     const newValue = parseFloat(this.currentValue);
     if (isNaN(newValue)) {
         this.currentValue = 'Error';
@@ -143,8 +144,8 @@ Calculator.prototype.memoryFunctions = {
  */
 function initializeMemoryButtons() {
     var memoryButtons = document.querySelectorAll('.memory-button');
-    memoryButtons.forEach(function(button) {
-        button.addEventListener("click", function() {
+    memoryButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
             calculator.memoryFunctions[button.getAttribute('name')].call(calculator);
         });
     });

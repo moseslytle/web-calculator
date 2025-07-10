@@ -1,6 +1,8 @@
 // Created 07/09/2025 by Moses Lytle - Initial Jest tests for mathematical constants and functions
+// Edited 07/09/2025 by Moses Lytle - Changed calculator constructor to use calculatorTest.js
 
-const Calculator = require('../js/equalsButton.js');
+
+const Calculator = require('../js/calculatorTest.js');
 const constantFunctions = require('../js/constantButtons.js');
 
 // Iniitial test suite setup

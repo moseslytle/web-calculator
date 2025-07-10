@@ -3,16 +3,8 @@
 // Edited 07/07/2025 by Paulina Salazar - added memoryValue to calculator.
 // Edited 07/09/2025 by Paulina Salazar - export Calculator for testing purposes.
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
+// Edited 7/9/2025 by Moses Lytle, Removed calcualtor constructor from this file moved to calculatorTest.js
 
-// Calculator constructor for testing purposes
-function Calculator() {
-    this.currentValue = '0';
-    this.memoryValue = 0;
-    this.accumulator = 0;
-    this.operator = null;
-    this.waitingForOperand = false;
-    this.operationComplete = false;
-}
 
 
 /**

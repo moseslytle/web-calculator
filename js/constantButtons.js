@@ -3,10 +3,12 @@
 // Edited 7/8/2025 by Moses Lytle - Added mathematical functions abs ln factorial reciprocal
 // Edited 7/9/2025 by Joshua, add updateClearButtonText
 // Edited 7/9/2025 by Moses Lytle - Added jest test support
+// Edited 07/09/2025 by Moses Lytle - Changed calculator constructor to use calculatorTest.js
+
 
 // Used for testing environment, loads Calculator for testing purposes.
 if (typeof module !== 'undefined' && typeof require !== 'undefined') {
-    Calculator = require('./equalsButton.js');
+    Calculator = require('./calculatorTest.js');
 }
 
 /**
