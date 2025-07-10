@@ -39,25 +39,7 @@ describe('Calculator Memory Function Tests', () => {
     expect(calculator.updateClearButtonText).toHaveBeenCalled();
   });
 
-  test('memoryStore function stores currentValue in memoryValue and sets waitingForOperand to true', () => {
-    calculator.currentValue = '10';
 
-    calculator.memoryStore();
-
-    expect(calculator.memoryValue).toBeCloseTo(10);
-    expect(calculator.waitingForOperand).toBe(true);
-  });
-
-  test('memoryStore function sets Error and calls updateDisplay when currentValue is NaN', () => {
-    calculator.currentValue = 'xxx';
-
-    calculator.memoryStore();
-
-    expect(calculator.currentValue).toBe('Error');
-    // mock updateDisplay and updateClearButtonText but test it is being called
-    expect(calculator.updateDisplay).toHaveBeenCalled();
-    expect(calculator.updateClearButtonText).toHaveBeenCalled();
-  });
 
   test('memoryAdd function adds currentValue to memoryValue and sets waitingForOperand to true', () => {
     calculator.memoryValue = 10;

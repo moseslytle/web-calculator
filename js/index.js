@@ -5,6 +5,7 @@
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator
 // Edited 7/9/2025 By Linus, remove other initialization functions and add the initializeApp function to initialize the app
 // Edited 7/9/2025 by Paulina, added tangent button
+// Edited 7/9/2025 By Linus, add toggleScientificMode
 
 
 // Created 07/06/2025 By Linus Xiong
@@ -14,17 +15,6 @@
 // Edited 7/8/2025 by Moses Lytle, add keyboard support for calculator and add constant buttons
 // Edited 7/9/2025 by Moses Lytle, add constant buttons styling. 
 // Edited 7/9/2025 by Moses Lytle. add calculator constructor for testing purposes
-
-
-// Calculator constructor for testing purposes
-function Calculator() {
-    this.currentValue = '0';
-    this.memoryValue = 0;
-    this.accumulator = 0;
-    this.operator = null;
-    this.waitingForOperand = false;
-    this.operationComplete = false;
-}
 
 const calculatorButtons = [
     // Main button grid
@@ -71,7 +61,7 @@ const calculatorButtons = [
             { classes: ['button', 'scientific-button'], name: 'memory-recall', text: 'MR' },
             { classes: ['button', 'scientific-button'], name: 'memory-subtract', text: 'M-' },
             { classes: ['button', 'scientific-button'], name: 'memory-add', text: 'M+' },
-            { classes: ['button', 'scientific-button'], name: 'square-root', text: '√' },
+            { classes: ['button', 'scientific-button'], name: 'square-root', text: '<i class="fa-solid fa-square-root-variable" style="color: #ffffff;"></i>', icon: true },
             { classes: ['button', 'scientific-button'], name: 'power', text: 'x²' },
         ]
     },
@@ -96,6 +86,7 @@ const calculatorButtons = [
             { classes: ['button', 'scientific-button'], name: 'sin', text: 'sin' },
             { classes: ['button', 'scientific-button'], name: 'cos', text: 'cos' },
             { classes: ['button', 'scientific-button'], name: 'abs', text: '|x|' },
+            { classes: ['button', 'scientific-button'], name: 'tanh', text: 'tanh' },
         ]
     }
 ];
@@ -276,7 +267,14 @@ document.querySelectorAll('.button').forEach(button => {
     });
 });
 
-
+// Created 07/09/2025 By Linus Xiong
+/**
+ * Toggles the scientific mode of the calculator on/off.
+ * 
+ * @memberof Calculator
+ * @function toggleScientificMode
+ * @returns {void}
+ */
 Calculator.prototype.toggleScientificMode = function () {
     this.scientificMode = !this.scientificMode;
     const scientificRows = document.querySelectorAll('.scientific-row');
@@ -288,4 +286,3 @@ Calculator.prototype.toggleScientificMode = function () {
         }
     });
 };
-
